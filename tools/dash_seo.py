@@ -14,6 +14,7 @@ ORIGIN = 'https://analyticsbuild.com'
 DASH = {
  'finance': {
   'service': ('/financial-dashboard/', 'Финансовый анализ бизнеса', 'Financial dashboard'),
+  'related_service': ('/1c-power-bi/', 'Дашборды из 1С и Power BI', 'Power BI dashboards'),
   'ru': {
    'title': 'Финансовый дашборд: прибыль, расходы, план-факт - пример',
    'h1': 'Финансовый дашборд для бизнеса',
@@ -67,7 +68,8 @@ DASH = {
          'end': 'We can show it on your salon’s data for free.'},
  },
  'beauty-3d': {
-  'service': ('/dashboards/beauty-salon/', 'Обычная версия дашборда салона', 'Flat version'),
+  'service': ('/dashboard-salona-krasoty/', 'Дашборд для салона под ключ', 'Salon dashboard'),
+  'standard_demo': ('/dashboards/beauty-salon/', 'Обычная версия дашборда салона', 'Flat version'),
   'ru': {
    'title': '3D-дашборд салона красоты: финансы, мастера, склад - пример',
    'h1': '3D-дашборд салона красоты',
@@ -193,7 +195,8 @@ DASH = {
          'end': 'We can build one for your clinic.'},
  },
  'dental-3d': {
-  'service': ('/dashboards/dental/', 'Обычная версия дашборда стоматологии', 'Flat version'),
+  'service': ('/dashboard-stomatologii/', 'Дашборд для стоматологии под ключ', 'Dental clinic dashboard'),
+  'standard_demo': ('/dashboards/dental/', 'Обычная версия дашборда стоматологии', 'Flat version'),
   'ru': {
    'title': '3D-дашборд стоматологии: кабинеты, врачи, пациенты - пример',
    'h1': '3D-дашборд стоматологии',
@@ -231,17 +234,22 @@ CSS = ('<style id="seo-about-css">'
 
 def panel(slug):
     d = DASH[slug]
-    href, svc_ru, svc_en = d['service']
     e = html.escape
+
+    def resource_links(lang):
+        items = [d['service']]
+        items.extend(d[key] for key in ('related_service', 'standard_demo') if key in d)
+        return ''.join(f'<a href="{url}">{e(ru)}</a>' if lang == 'ru' else f'<a href="{url}?lang=en">{e(en)}</a>'
+                       for url, ru, en in items)
 
     def block(lang):
         c = d[lang]
         lis = ''.join(f'<li>{e(x)}</li>' for x in c['li'])
         ps = ''.join(f'<p>{e(x)}</p>' for x in c['p'] + ([c['q']] if 'q' in c else []))
         if lang == 'ru':
-            links = f'<a href="/dashboards/">Все примеры дашбордов</a><a href="{href}">{e(svc_ru)}</a>'
+            links = '<a href="/dashboards/">Все примеры дашбордов</a>' + resource_links(lang)
             return f'<div lang="ru"><h1>{e(c["h1"])}</h1>{ps}<ul>{lis}</ul><p>{e(c["end"])}</p><div class="sa-links">{links}</div></div>'
-        links = f'<a href="/?lang=en">Websites &amp; Analytics</a>'
+        links = '<a href="/?lang=en">Websites &amp; Analytics</a>' + resource_links(lang)
         return f'<div lang="en"><p><b>{e(c["h1"])}</b></p>{ps}<ul>{lis}</ul><p>{e(c["end"])}</p><div class="sa-links">{links}</div></div>'
 
     return ('<!--seo-about-->' + CSS +

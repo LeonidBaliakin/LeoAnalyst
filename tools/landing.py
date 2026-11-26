@@ -15,6 +15,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from pages import PAGES  # noqa: E402
 from more import MORE, STEPS, FAQ_COMMON  # noqa: E402
+from dash_seo import DASH  # noqa: E402
+from posts import POSTS  # noqa: E402
 
 ORIGIN = 'https://analyticsbuild.com'
 BRAND_RU, BRAND_EN = 'Сайты и Аналитика', 'Websites & Analytics'
@@ -54,6 +56,9 @@ CSS = '''
 .lp-faq summary::after{content:'+';position:absolute;right:0;top:14px;font-size:24px;font-weight:400;color:#8b8e96;transition:transform .2s var(--ease)}
 .lp-faq details[open] summary::after{transform:rotate(45deg)}
 .lp-faq details p{margin:0 0 18px;color:#5b5e67;line-height:1.65}
+.lp-resource-links{margin:0;padding-left:22px;line-height:1.65}
+.lp-resource-links li+li{margin-top:8px}
+.lp-resource-links a{color:#1d63d8;text-decoration:underline;text-underline-offset:3px}
 @media(max-width:900px){.lp-steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.lp-grid,.lp-steps{grid-template-columns:1fr}.lp-more{padding:8px 0 48px}}
 @media(max-width:600px){.lp-frame{border-radius:22px;padding:8px}.lp-frame-in{height:72vh;border-radius:14px}.lp-example{padding:8px 0 48px}}
@@ -117,6 +122,16 @@ def build(p):
     url = f'{ORIGIN}/{p["slug"]}/'
     t_ru, t_en = ru['title'], en['title']
     e = html.escape
+    service_path = f'/{p["slug"]}/'
+    examples = ([p['example']] if p['example'] else []) + [
+        slug for slug, demo in DASH.items()
+        if demo['service'][0] == service_path and slug != p['example']
+    ]
+    posts = [post for post in POSTS if post['service'][0] == service_path or service_path in post.get('related_services', ())]
+    demo_titles = {
+        lang: {f'lpResourceDemo{i}': DASH[slug][lang]['h1'] for i, slug in enumerate(examples)}
+        for lang in ('ru', 'en')
+    }
 
     def sub(pat, val, flags=0, count=1):
         nonlocal s
@@ -148,7 +163,7 @@ def build(p):
                 'heroLead': c['lead'], 'ctaExplore': c['see'], 'lpExHeading': c['ex_h'], 'lpExDesc': c['ex_p'],
                 'lpExName': c['ex_name'], 'lpExDemo': 'Демо-данные' if lang == 'ru' else 'Sample data',
                 'lpTag': c['final_tag'], 'lpHeading': c['final_h'], 'lpDesc': c['final_p'],
-                **more_keys(p['slug'], lang)}
+                **more_keys(p['slug'], lang), **demo_titles[lang]}
     if 'ex_h' not in ru:
         for c in (ru, en):
             c.setdefault('ex_h', ''); c.setdefault('ex_p', ''); c.setdefault('ex_name', '')
@@ -188,7 +203,23 @@ def build(p):
  </section>''' if ex else ''
     if not ex:
         s = s.replace('<a href="#example" class="light-btn">', '<a href="#more" class="light-btn">', 1)
-    block = ex_block + more_html(p['slug']) + f'''
+    resources = ''
+    if examples:
+        links = ''.join(f'<li><a href="/dashboards/{slug}/" data-svc data-i18n="lpResourceDemo{i}">{e(DASH[slug]["ru"]["h1"])}</a></li>'
+                        for i, slug in enumerate(examples))
+        resources += f'''
+ <section class="lp-more"><div class="container">
+  <h2 data-i18n="lpDemosHeading">Примеры дашбордов</h2>
+  <ul class="lp-resource-links">{links}</ul>
+ </div></section>'''
+    if posts:
+        links = ''.join(f'<li><a href="/blog/{post["slug"]}/" lang="ru">{e(post["title"])}</a></li>' for post in posts)
+        resources += f'''
+ <section class="lp-more"><div class="container">
+  <h2 data-i18n="lpPostsHeading">Статьи по теме</h2>
+  <ul class="lp-resource-links">{links}</ul>
+ </div></section>'''
+    block = ex_block + more_html(p['slug']) + resources + f'''
  <section class="lp-contact" id="contact">
   <div class="container"><div class="lp-card">
    <div><small data-i18n="lpTag">{ru["final_tag"]}</small><h2 data-i18n="lpHeading">{ru["final_h"]}</h2><p data-i18n="lpDesc">{ru["final_p"]}</p></div>
