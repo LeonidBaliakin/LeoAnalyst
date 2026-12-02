@@ -4,15 +4,23 @@ Uses the blog page shell (tools/blog.py) and texts from tools/dash_seo.py.
     python3 tools/hub.py
 """
 import os, sys
+from pathlib import Path
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from blog import base, cta, ORIGIN, BRAND, ARROW, ROOT  # noqa: E402
+from blog import base, cta, ORIGIN, BRAND, ROOT  # noqa: E402
 from dash_seo import DASH  # noqa: E402
 
 ORDER = ['finance', 'retail', 'beauty-salon', 'beauty-3d', 'dental', 'dental-3d', 'logistics', 'forwarding', 'sea-containers', 'product-analytics', 'staff-crm']
 TAGS = {'finance': 'Финансы', 'retail': 'Опт и розница', 'beauty-salon': 'Салоны красоты', 'beauty-3d': 'Салоны красоты · 3D', 'dental': 'Стоматология', 'dental-3d': 'Стоматология · 3D',
         'logistics': 'Логистика · 3D', 'forwarding': 'Экспедирование', 'sea-containers': 'Морские перевозки · 3D',
         'product-analytics': 'Продуктовая аналитика', 'staff-crm': 'Команда и задачи'}
+
+DEMOS_3D = {
+    'beauty-3d': ('3D-дашборд салона красоты', 'Выберите зону салона, чтобы посмотреть загрузку мастеров, выручку и расход материалов.'),
+    'dental-3d': ('3D-дашборд стоматологии', 'Нажмите на кабинет, чтобы проверить загрузку врачей и кресел. Через ресепшн откройте показатели визитов.'),
+    'logistics': ('3D-дашборд автопарка', 'Выберите машину в 3D-парке, чтобы посмотреть её статус и показатели. Сравните расходы и маржу рейсов в отчёте.'),
+    'sea-containers': ('3D-дашборд морских перевозок', 'Выберите судно на карте, чтобы посмотреть его маршрут. Сравните объём перевозок по портам и линиям в отчёте.'),
+}
 
 CSS = '''<style>
 .hub-text{max-width:760px;font-size:17px;line-height:1.75;color:#24262c;margin:56px 0 0}
@@ -23,7 +31,7 @@ CSS = '''<style>
 </style>'''
 
 
-def main():
+def build_catalogue():
     url = f'{ORIGIN}/dashboards/'
     cards = '\n'.join(
         f'   <a class="post-card" href="/dashboards/{s}/"><span class="post-tag">{TAGS[s]}</span><b>{DASH[s]["ru"]["h1"]}</b>'
@@ -31,7 +39,8 @@ def main():
     content = f'''{CSS}
  <section class="blog"><div class="container">
   <div class="blog-head"><p class="blog-crumbs"><a href="/">Главная</a> / Примеры дашбордов</p><h1>Примеры дашбордов для бизнеса</h1>
-  <p>11 живых интерактивных дашбордов для разных отраслей: финансы, торговля, салоны красоты, стоматология, логистика, продуктовая аналитика и команда. Данные вымышленные, но всё работает: меняйте периоды, открывайте разделы, нажимайте на графики.</p></div>
+  <p>11 живых интерактивных дашбордов для разных отраслей: финансы, торговля, салоны красоты, стоматология, логистика, продуктовая аналитика и команда. Данные вымышленные, но всё работает: меняйте периоды, открывайте разделы, нажимайте на графики.</p>
+  <p style="margin-top:16px"><a href="/3d-dashboards/">Смотреть примеры 3D-дашбордов →</a></p></div>
   <div class="post-grid">
 {cards}
   </div>
@@ -62,5 +71,60 @@ def main():
     print('built /dashboards/')
 
 
+def build_3d():
+    url = f'{ORIGIN}/3d-dashboards/'
+    title = 'Интерактивные 3D-дашборды для бизнеса'
+    desc = 'Четыре интерактивных примера 3D-дашбордов: салон красоты, стоматология, автопарк и морские перевозки. Откройте демо и исследуйте данные сами.'
+    cards = []
+    for index, (slug, (name, scenario)) in enumerate(DEMOS_3D.items()):
+        loading = 'eager' if index < 2 else 'lazy'
+        cards.append(f'''   <a class="post-card demo-3d-card" href="/dashboards/{slug}/">
+     <img src="/3d-dashboards/media/{slug}.webp" width="864" height="540" alt="" loading="{loading}">
+     <div><h2>{name}</h2><p>{scenario}</p><span class="go">Открыть демо <span aria-hidden="true">→</span></span></div>
+   </a>''')
+    cards_html = '\n'.join(cards)
+    content = f'''{CSS}
+ <style>
+ .demo-3d-grid{{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;max-width:1080px}}
+ .demo-3d-card{{gap:0;padding:0;overflow:hidden}}
+ .demo-3d-card:focus-visible{{outline:3px solid #1d63d8;outline-offset:4px}}
+ .demo-3d-card img{{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;background:#edf1f7;border-bottom:1px solid #e7e8ec}}
+ .demo-3d-card>div{{display:flex;flex:1;flex-direction:column;gap:10px;padding:clamp(18px,2.6vw,28px)}}
+ .demo-3d-card h2{{font-size:clamp(20px,2.4vw,26px);letter-spacing:-.025em;line-height:1.2;margin:0}}
+ .demo-3d-card p{{font-size:15px;color:#535660;line-height:1.55;margin:0 0 6px}}
+ .demo-3d-info{{margin-top:42px}}
+ @media(max-width:600px){{.demo-3d-grid{{grid-template-columns:1fr;gap:16px}}}}
+ </style>
+ <section class="blog"><div class="container">
+  <div class="blog-head"><p class="blog-crumbs"><a href="/">Главная</a> / <a href="/dashboards/">Примеры дашбордов</a> / 3D</p>
+   <h1>Интерактивные <span style="white-space:nowrap">3D-дашборды</span> для бизнеса</h1>
+   <p>Откройте демо на вымышленных данных. Нажмите на кабинет, машину или судно в 3D-сцене, чтобы перейти к связанным показателям.</p>
+  </div>
+  <div class="post-grid demo-3d-grid">
+{cards_html}
+  </div>
+  <div class="hub-text demo-3d-info">
+   <h2>Когда 3D помогает читать отчёт</h2>
+   <p>3D удобно, когда важно видеть, к какому помещению, машине или маршруту относятся цифры. Например, управляющий клиникой может выбрать кабинет на плане и сразу проверить его загрузку. Для сравнения показателей за период пригодятся графики и таблицы.</p>
+  </div>
+ </div></section>{cta()}'''
+    ld = [
+        {'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': title,
+         'description': desc, 'url': url, 'inLanguage': 'ru',
+         'hasPart': [{'@type': 'WebPage', 'name': info[0], 'url': f'{ORIGIN}/dashboards/{slug}/'}
+                     for slug, info in DEMOS_3D.items()]},
+        {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
+            {'@type': 'ListItem', 'position': index, 'name': name, 'item': target}
+            for index, (name, target) in enumerate(((BRAND, f'{ORIGIN}/'),
+                                                   ('Примеры дашбордов', f'{ORIGIN}/dashboards/'),
+                                                   (title, url)), start=1)]},
+    ]
+    destination = Path(ROOT, '3d-dashboards', 'index.html')
+    destination.parent.mkdir(exist_ok=True)
+    destination.write_text(base(f'{title} — 4 демо | AnalyticsBuild', desc, url, ld, content), encoding='utf-8')
+    print('built /3d-dashboards/')
+
+
 if __name__ == '__main__':
-    main()
+    build_catalogue()
+    build_3d()
