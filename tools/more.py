@@ -29,6 +29,48 @@ FAQ_COMMON = {
 }
 
 MORE = {
+ 'construction-analytics': {
+  'ru': {
+   'get_h': 'Что покажет дашборд стройки',
+   'get': [
+    ('План-факт строительных работ', 'Сравнивайте готовность по принятым объёмам работ с календарным планом. Отчёт показывает отставание в днях, ближайшую веху и этап, который влияет на срок сдачи.'),
+    ('Смета, прогноз и движение денег', 'Видно, сколько уже потрачено и как изменится итоговая стоимость с учётом оставшихся работ. БДР показывает доходы и расходы по проекту, ДДС — поступления, оплаты и остаток денег.'),
+    ('Материалы и поставки', 'Сопоставляйте остаток, резерв и ожидаемые поставки с потребностью по графику. При нехватке видно, какую работу затронет задержка и когда нужен материал.'),
+    ('Люди и техника', 'Сравнивайте план и факт по бригадам и сменам. Разбирайте загрузку техники по рейсам, подъёмам и времени простоя.'),
+   ],
+   'price_h': 'Сколько стоит дашборд для стройки',
+   'price': [
+    'Дашборд под ключ — от 65 000 ₽. Стоимость зависит от количества объектов и источников, состояния данных и сложности отчётов.',
+    'Подготовку 3D-сцены и интеграцию с системами заказчика оценим после знакомства с вашим проектом.',
+   ],
+   'faq': [
+    ('Какие данные нужны для старта?', 'Для прототипа достаточно графика, сметы и нескольких строк факта по одному объекту. Поставки, смены и движение денежных средств подключаем по мере появления данных.'),
+    ('Можно использовать выгрузки из 1С и Excel?', 'Да. Можно начать с выгрузок из 1С и таблиц, сверить связи между объектами, этапами и статьями расходов, затем согласовать обновление данных.'),
+    ('Можно свести несколько объектов в один отчёт?', 'Да. Руководитель видит отклонения по объектам и может перейти к графику, затратам или поставкам выбранной стройки. В демо показан один объект.'),
+    ('Как рассчитывается готовность стройки?', 'Сначала сравниваем принятый объём работ с плановым по каждому этапу. Затем сводим проценты по согласованным весам этапов. Показатель готовности и доля освоенной сметы выводятся отдельно.'),
+   ],
+  },
+  'en': {
+   'get_h': 'What the construction dashboard shows',
+   'get': [
+    ('Schedule and progress', 'Compare accepted quantities with the programme by work package. See days of variance, the next milestone and the activity affecting delivery.'),
+    ('Budget, forecast cost and cash flow', 'See actual costs and forecast cost to complete by project. Track income and expenses separately from receipts, payments and cash balances.'),
+    ('Materials and deliveries', 'Compare available and reserved stock and expected deliveries with scheduled demand. See which activity a shortage could delay.'),
+    ('Crews and equipment', 'Compare planned and actual shifts by crew. Review equipment trips, lifts and idle time.'),
+   ],
+   'price_h': 'What a construction dashboard costs',
+   'price': [
+    'A dashboard starts at $1,300. The price depends on the number of sites and data sources, data quality and reporting requirements.',
+    'We estimate 3D modelling and integration work after reviewing your project.',
+   ],
+   'faq': [
+    ('What data do we need to get started?', 'A programme, cost estimate and a small sample of actuals for one site are enough for a prototype. We can add deliveries, shifts and cash flow as data becomes available.'),
+    ('Can we use accounting exports and Excel?', 'Yes. We can start with exports, reconcile site, work package and cost codes, and then agree on a refresh schedule.'),
+    ('Can it cover several active sites?', 'Yes. A portfolio report can highlight variances across sites and link to each site’s schedule, costs and deliveries. The demo covers one site.'),
+    ('How is construction progress measured?', 'We compare accepted quantities with planned quantities by stage and aggregate them using agreed stage weights. Physical progress and the share of budget spent are tracked separately.'),
+   ],
+  },
+ },
  'management-reporting': {
   'ru': {
    'get_h': 'Что даёт управленческая отчётность',

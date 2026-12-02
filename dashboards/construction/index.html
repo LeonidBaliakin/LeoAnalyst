@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="description" content="Интерактивный 3D-дашборд стройки ТЦ «Горизонт». Проверьте график и смету, поставки, людей на смене, загрузку техники и движение денег. Демо-данные.">
+  <title>3D-дашборд стройки ТЦ «Горизонт» — демо</title>
+  <link rel="canonical" href="https://analyticsbuild.com/dashboards/construction/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AnalyticsBuild">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="3D-дашборд стройки ТЦ «Горизонт» — демо">
+  <meta property="og:description" content="Откройте фасад, склад или офис на 3D-площадке. График работ, смета, персонал и поставки на вымышленных данных.">
+  <meta property="og:url" content="https://analyticsbuild.com/dashboards/construction/">
+  <meta property="og:image" content="https://analyticsbuild.com/3d-dashboards/media/construction.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "name": "3D-дашборд стройки ТЦ «Горизонт»",
+      "description": "Интерактивный пример план-факта стройки, сметы, запасов, персонала и движения денежных средств.",
+      "url": "https://analyticsbuild.com/dashboards/construction/",
+      "inLanguage": "ru",
+      "image": "https://analyticsbuild.com/3d-dashboards/media/construction.webp",
+      "isPartOf": {"@type": "WebSite", "name": "AnalyticsBuild", "url": "https://analyticsbuild.com/"},
+      "breadcrumb": {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {"@type": "ListItem", "position": 1, "name": "AnalyticsBuild", "item": "https://analyticsbuild.com/"},
+          {"@type": "ListItem", "position": 2, "name": "Примеры дашбордов", "item": "https://analyticsbuild.com/dashboards/"},
+          {"@type": "ListItem", "position": 3, "name": "3D-дашборд стройки", "item": "https://analyticsbuild.com/dashboards/construction/"}
+        ]
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="../logistics/style.css">
+  <link rel="stylesheet" href="style.css?v=3">
+  <script defer src="../logistics/three.min.js"></script>
+  <script defer src="../logistics/orbit.js"></script>
+  <script defer src="scene.js?v=1"></script>
+  <script defer src="app.js?v=1"></script>
+</head>
+<body>
+  <main>
+    <div id="world" aria-hidden="true"></div>
+    <div id="site-labels" aria-label="Зоны площадки"></div>
+    <header class="top">
+      <div class="brand"><i aria-hidden="true">Г</i><div><b>Горизонт</b><small>стройка ТЦ · демо</small></div></div>
+      <div class="sum" aria-label="Показатели проекта">
+        <button class="chip" data-section="schedule"><small>Готовность</small><b>54%</b><em>план 61%</em></button>
+        <button class="chip" data-section="schedule"><small>Срок</small><b class="delayed">+9 дней</b></button>
+        <button class="chip" data-section="office"><small>Прогноз затрат</small><b>498 млн ₽</b><em>смета 480 млн ₽</em></button>
+        <button class="chip" data-section="gate"><small>На смене</small><b>42 из 48</b></button>
+      </div>
+      <div class="scene-controls" aria-label="Управление сценой">
+        <button class="ibtn" id="motion" type="button" aria-label="Пауза движения" title="Пауза движения">
+          <svg class="pause-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 4h3v12H6zm5 0h3v12h-3z" fill="currentColor"/></svg>
+          <svg class="play-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4v12l9-6z" fill="currentColor"/></svg>
+        </button>
+        <button class="ibtn" id="reset-camera" type="button" aria-label="Вернуть ракурс" title="Вернуть ракурс">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9a7 7 0 1 1 .85 4.5M3 4v5h5"/></svg>
+        </button>
+      </div>
+    </header>
+    <details class="dashboard-about">
+      <summary>О дашборде</summary>
+      <div class="dashboard-about-content">
+        <h1>3D-дашборд стройки ТЦ «Горизонт»</h1>
+        <p>Интерактивный пример для руководителя строительного проекта. На вымышленных данных показано, как связаны отставание работ, обеспеченность материалами и прогноз затрат до завершения.</p>
+        <p id="scene-hint">Поверните площадку и нажмите на объект. Фасад открывает график и затраты по этапам, склад показывает остатки и поставки, офис — БДР и ДДС. Нажмите «Обычный», чтобы перейти к таблицам.</p>
+        <p>Начните с восточного фасада. Готовность объекта составляет 54% при плане 61%. В отчёте по графику видно, что закрытие теплового контура сдвинулось на девять дней. Склад объясняет причину: 80 панелей уже зарезервированы, ещё 40 задержались в поставке.</p>
+        <p>В офисе сравните утверждённую смету в 480 млн ₽ с прогнозом затрат в 498 млн ₽. Отчёт ДДС показывает, сколько денег поступило, сколько оплачено и какой остаток ожидается через 14 дней.</p>
+        <p>«Персонал» показывает план и факт по бригадам, а КПП — число людей на площадке после входов и выходов. Нажмите на кран или самосвал, чтобы посмотреть задачи техники, время работы и простоя. Движение техники можно поставить на паузу.</p>
+        <a href="/construction-analytics/">Дашборд для строительной компании</a>
+        <a href="/3d-dashboards/">Другие 3D-дашборды</a>
+      </div>
+    </details>
+    <nav class="dock" aria-label="Разделы дашборда">
+      <button class="on" type="button" data-view="site" aria-current="true">Площадка</button>
+      <button type="button" data-section="schedule">График</button>
+      <button type="button" data-section="office">Финансы</button>
+      <button type="button" data-section="crew">Персонал</button>
+      <button type="button" data-section="gate">КПП</button>
+      <button type="button" data-section="stock">Склад</button>
+      <button type="button" data-section="equipment">Техника</button>
+    </nav>
+    <div class="view-switch" role="group" aria-label="Режим просмотра">
+      <button type="button" data-view="site" aria-pressed="true">3D</button>
+      <button type="button" data-view="report" aria-pressed="false">Обычный</button>
+    </div>
+    <section class="report-view" id="report-view" aria-label="Отчёты по стройке" hidden>
+      <div class="report-heading"><h2>Отчёт по стройке</h2><p>Статус работ по ТЦ «Горизонт» · вымышленные данные</p></div>
+      <div id="report-content"></div>
+    </section>
+    <dialog id="detail" aria-labelledby="detail-title">
+      <div class="detail-head">
+        <div><small id="detail-area"></small><h2 id="detail-title" tabindex="-1"></h2></div>
+        <button class="ibtn" id="close-detail" type="button" aria-label="Закрыть отчёт">×</button>
+      </div>
+      <div id="detail-content"></div>
+    </dialog>
+    <noscript><p>Для интерактивного дашборда требуется JavaScript.</p></noscript>
+  </main>
+</body>
+</html>

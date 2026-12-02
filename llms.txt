@@ -25,10 +25,13 @@
 
 - [Дашборд и аналитика для салона красоты](https://analyticsbuild.com/dashboard-salona-krasoty/): возвраты клиентов, загрузка мастеров, выручка за час, каналы; данные из YCLIENTS, DIKIDI, Арники и кассы
 - [Дашборд и аналитика для стоматологии](https://analyticsbuild.com/dashboard-stomatologii/): доходимость до лечения, удержание пациентов, загрузка врачей и кресел; данные из IDENT, Dental4Windows, 1С:Медицина
+- [Дашборд для строительной компании](https://analyticsbuild.com/construction-analytics/): график и план-факт работ, смета и прогноз затрат, ДДС, персонал и поставки
 
 ## Примеры дашбордов (интерактивные, демо-данные)
 
 - [Каталог всех примеров](https://analyticsbuild.com/dashboards/)
+- [Интерактивные 3D-дашборды](https://analyticsbuild.com/3d-dashboards/)
+- [3D-дашборд стройки ТЦ «Горизонт»](https://analyticsbuild.com/dashboards/construction/): живая площадка и отчёты на вымышленных данных
 - [Финансовый дашборд](https://analyticsbuild.com/dashboards/finance/)
 - [Опт и розница](https://analyticsbuild.com/dashboards/retail/)
 - [Салон красоты](https://analyticsbuild.com/dashboards/beauty-salon/)
@@ -50,4 +53,4 @@
 
 ## English
 
-Websites & Analytics: dashboards and business analytics done for you, product analytics, AI implementation and websites for small and mid-sized businesses. Remote work worldwide. English pages: add ?lang=en to any service or example URL, e.g. https://analyticsbuild.com/?lang=en
+Websites & Analytics: dashboards and business analytics done for you, product analytics, AI implementation and websites for small and mid-sized businesses. Remote work worldwide. English service pages use ?lang=en; for example, https://analyticsbuild.com/construction-analytics/?lang=en

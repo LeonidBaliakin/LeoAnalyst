@@ -10,16 +10,17 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from blog import base, cta, ORIGIN, BRAND, ROOT  # noqa: E402
 from dash_seo import DASH  # noqa: E402
 
-ORDER = ['finance', 'retail', 'beauty-salon', 'beauty-3d', 'dental', 'dental-3d', 'logistics', 'forwarding', 'sea-containers', 'product-analytics', 'staff-crm']
+ORDER = ['finance', 'retail', 'beauty-salon', 'beauty-3d', 'dental', 'dental-3d', 'logistics', 'forwarding', 'sea-containers', 'construction', 'product-analytics', 'staff-crm']
 TAGS = {'finance': 'Финансы', 'retail': 'Опт и розница', 'beauty-salon': 'Салоны красоты', 'beauty-3d': 'Салоны красоты · 3D', 'dental': 'Стоматология', 'dental-3d': 'Стоматология · 3D',
         'logistics': 'Логистика · 3D', 'forwarding': 'Экспедирование', 'sea-containers': 'Морские перевозки · 3D',
-        'product-analytics': 'Продуктовая аналитика', 'staff-crm': 'Команда и задачи'}
+        'construction': 'Стройка · 3D', 'product-analytics': 'Продуктовая аналитика', 'staff-crm': 'Команда и задачи'}
 
 DEMOS_3D = {
     'beauty-3d': ('3D-дашборд салона красоты', 'Выберите зону салона, чтобы посмотреть загрузку мастеров, выручку и расход материалов.'),
     'dental-3d': ('3D-дашборд стоматологии', 'Нажмите на кабинет, чтобы проверить загрузку врачей и кресел. Через ресепшн откройте показатели визитов.'),
     'logistics': ('3D-дашборд автопарка', 'Выберите машину в 3D-парке, чтобы посмотреть её статус и показатели. Сравните расходы и маржу рейсов в отчёте.'),
     'sea-containers': ('3D-дашборд морских перевозок', 'Выберите судно на карте, чтобы посмотреть его маршрут. Сравните объём перевозок по портам и линиям в отчёте.'),
+    'construction': ('3D-дашборд стройки', 'Нажмите на фасад, чтобы проверить сроки и смету. Через склад найдите задержанную поставку, а в офисе посмотрите ДДС.'),
 }
 
 CSS = '''<style>
@@ -39,7 +40,7 @@ def build_catalogue():
     content = f'''{CSS}
  <section class="blog"><div class="container">
   <div class="blog-head"><p class="blog-crumbs"><a href="/">Главная</a> / Примеры дашбордов</p><h1>Примеры дашбордов для бизнеса</h1>
-  <p>11 живых интерактивных дашбордов для разных отраслей: финансы, торговля, салоны красоты, стоматология, логистика, продуктовая аналитика и команда. Данные вымышленные, но всё работает: меняйте периоды, открывайте разделы, нажимайте на графики.</p>
+  <p>{len(ORDER)} интерактивных дашбордов для разных отраслей: финансы, торговля, салоны красоты, стоматология, логистика, стройка, продуктовая аналитика и команда. В примерах можно открывать отчёты, проверять показатели и менять параметры. Данные вымышленные.</p>
   <p style="margin-top:16px"><a href="/3d-dashboards/">Смотреть примеры 3D-дашбордов →</a></p></div>
   <div class="post-grid">
 {cards}
@@ -56,7 +57,7 @@ def build_catalogue():
     <li>Запускаем, учим команду, первый месяц дорабатываем бесплатно.</li>
    </ul>
    <h2>Сколько стоит разработка дашборда</h2>
-   <p>Создание дашборда под ключ - от 65 000 ₽, срок от 2 до 8 недель. Цена зависит от числа источников данных и разделов. Точную стоимость называем после первого созвона. Подробнее по направлениям: <a href="/management-reporting/">управленческая отчётность</a>, <a href="/financial-dashboard/">финансовый анализ</a>, <a href="/1c-power-bi/">дашборды из 1С и Power BI</a>, <a href="/sales-analytics/">аналитика продаж</a>, <a href="/logistics-analytics/">аналитика для логистики</a>, <a href="/dashboard-salona-krasoty/">дашборд для салона красоты</a>, <a href="/dashboard-stomatologii/">дашборд для стоматологии</a>.</p>
+   <p>Создание дашборда под ключ - от 65 000 ₽, срок от 2 до 8 недель. Цена зависит от числа источников данных и разделов. Точную стоимость называем после первого созвона. Подробнее по направлениям: <a href="/management-reporting/">управленческая отчётность</a>, <a href="/financial-dashboard/">финансовый анализ</a>, <a href="/1c-power-bi/">дашборды из 1С и Power BI</a>, <a href="/sales-analytics/">аналитика продаж</a>, <a href="/logistics-analytics/">аналитика для логистики</a>, <a href="/dashboard-salona-krasoty/">дашборд для салона красоты</a>, <a href="/dashboard-stomatologii/">дашборд для стоматологии</a> и <a href="/construction-analytics/">дашборд для строительной компании</a>.</p>
   </div>
  </div></section>{cta()}'''
     ld = [{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Примеры дашбордов для бизнеса", "url": url, "inLanguage": "ru",
@@ -64,8 +65,8 @@ def build_catalogue():
           {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
               {"@type": "ListItem", "position": 1, "name": BRAND, "item": f"{ORIGIN}/"},
               {"@type": "ListItem", "position": 2, "name": "Примеры дашбордов", "item": url}]}]
-    out = base('Примеры дашбордов для бизнеса: 9 интерактивных демо',
-               'Живые примеры дашбордов для бизнеса: финансы, опт и розница, салон красоты, транспорт, экспедирование, продуктовая аналитика. Откройте и попробуйте сами.',
+    out = base(f'Примеры дашбордов для бизнеса: {len(ORDER)} интерактивных демо',
+               'Интерактивные примеры дашбордов: финансы, торговля, салоны красоты, стоматология, логистика, стройка и продуктовая аналитика.',
                url, ld, content)
     open(os.path.join(ROOT, 'dashboards', 'index.html'), 'w', encoding='utf-8').write(out)
     print('built /dashboards/')
@@ -74,7 +75,7 @@ def build_catalogue():
 def build_3d():
     url = f'{ORIGIN}/3d-dashboards/'
     title = 'Интерактивные 3D-дашборды для бизнеса'
-    desc = 'Четыре интерактивных примера 3D-дашбордов: салон красоты, стоматология, автопарк и морские перевозки. Откройте демо и исследуйте данные сами.'
+    desc = 'Интерактивные 3D-дашборды с демо-данными: салон красоты, стоматология, автопарк, морские перевозки и стройка. Откройте отчёты прямо из 3D-сцены.'
     cards = []
     for index, (slug, (name, scenario)) in enumerate(DEMOS_3D.items()):
         loading = 'eager' if index < 2 else 'lazy'
@@ -98,7 +99,7 @@ def build_3d():
  <section class="blog"><div class="container">
   <div class="blog-head"><p class="blog-crumbs"><a href="/">Главная</a> / <a href="/dashboards/">Примеры дашбордов</a> / 3D</p>
    <h1>Интерактивные <span style="white-space:nowrap">3D-дашборды</span> для бизнеса</h1>
-   <p>Откройте демо на вымышленных данных. Нажмите на кабинет, машину или судно в 3D-сцене, чтобы перейти к связанным показателям.</p>
+   <p>Откройте демо на вымышленных данных. Нажмите на кабинет, машину, судно или объект стройки в 3D-сцене, чтобы перейти к связанным показателям.</p>
   </div>
   <div class="post-grid demo-3d-grid">
 {cards_html}
@@ -106,6 +107,7 @@ def build_3d():
   <div class="hub-text demo-3d-info">
    <h2>Когда 3D помогает читать отчёт</h2>
    <p>3D удобно, когда важно видеть, к какому помещению, машине или маршруту относятся цифры. Например, управляющий клиникой может выбрать кабинет на плане и сразу проверить его загрузку. Для сравнения показателей за период пригодятся графики и таблицы.</p>
+   <p>На стройке клик по фасаду открывает график работ и показывает, какой поставки не хватает. Подробнее о показателях и источниках данных читайте на странице <a href="/construction-analytics/">дашборда для строительной компании</a>.</p>
   </div>
  </div></section>{cta()}'''
     ld = [
@@ -121,7 +123,7 @@ def build_3d():
     ]
     destination = Path(ROOT, '3d-dashboards', 'index.html')
     destination.parent.mkdir(exist_ok=True)
-    destination.write_text(base(f'{title} — 4 демо | AnalyticsBuild', desc, url, ld, content), encoding='utf-8')
+    destination.write_text(base(f'{title} — {len(DEMOS_3D)} демо | AnalyticsBuild', desc, url, ld, content), encoding='utf-8')
     print('built /3d-dashboards/')
 
 

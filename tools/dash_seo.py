@@ -12,6 +12,13 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ORIGIN = 'https://analyticsbuild.com'
 
 DASH = {
+ 'construction': {
+  'service': ('/construction-analytics/', 'Дашборд для строительной компании', 'Construction company dashboard'),
+  'manual_seo': True,
+  'ru': {'h1': '3D-дашборд стройки ТЦ «Горизонт»',
+         'card': 'График работ, смета, ДДС, персонал и поставки на интерактивной площадке торгового центра.'},
+  'en': {'h1': 'Construction site dashboard (Russian demo)'},
+ },
  'finance': {
   'service': ('/financial-dashboard/', 'Финансовый анализ бизнеса', 'Financial dashboard'),
   'related_service': ('/1c-power-bi/', 'Дашборды из 1С и Power BI', 'Power BI dashboards'),
@@ -280,6 +287,8 @@ def apply(slug):
 
 
 if __name__ == '__main__':
-    for slug in DASH:
+    for slug, dashboard in DASH.items():
+        if dashboard.get('manual_seo'):
+            continue
         apply(slug)
         print('dash', slug, len(DASH[slug]['ru']['title']), len(DASH[slug]['en']['title']))

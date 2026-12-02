@@ -63,6 +63,11 @@ CSS = '''
 @media(max-width:600px){.lp-grid,.lp-steps{grid-template-columns:1fr}.lp-more{padding:8px 0 48px}}
 @media(max-width:600px){.lp-frame{border-radius:22px;padding:8px}.lp-frame-in{height:72vh;border-radius:14px}.lp-example{padding:8px 0 48px}}
 '''
+POSTER_CSS = '''
+.lp-demo-poster{position:relative;display:grid;place-items:center;overflow:hidden;background:#eee9e1;border-radius:18px}
+.lp-demo-poster img{display:block;width:100%;height:auto;max-height:650px;object-fit:contain}
+.lp-demo-poster .light-btn{position:absolute;bottom:clamp(16px,4vw,38px);box-shadow:0 8px 32px rgba(22,24,30,.2)}
+'''
 
 
 def faq_items(slug, lang):
@@ -123,6 +128,8 @@ def build(p):
     t_ru, t_en = ru['title'], en['title']
     e = html.escape
     service_path = f'/{p["slug"]}/'
+    poster = p.get('example_poster')
+    ex = p['example']
     examples = ([p['example']] if p['example'] else []) + [
         slug for slug, demo in DASH.items()
         if demo['service'][0] == service_path and slug != p['example']
@@ -145,11 +152,13 @@ def build(p):
     sub(r'<meta property="og:title" content="[^"]*">', f'<meta property="og:title" content="{e(t_ru)}">')
     sub(r'<meta property="og:description" content="[^"]*">', f'<meta property="og:description" content="{e(ru["desc"])}">')
     sub(r'<meta property="og:url" content="[^"]*">', f'<meta property="og:url" content="{url}">')
+    if poster:
+        sub(r'<meta property="og:image" content="[^"]*">', f'<meta property="og:image" content="{ORIGIN}{poster}">')
     sub(r'<link rel="canonical" href="[^"]*" id="canonicalLink">', f'<link rel="canonical" href="{url}" id="canonicalLink">')
     sub(r'<link rel="alternate" hreflang="ru" href="[^"]*">', f'<link rel="alternate" hreflang="ru" href="{url}">')
     sub(r'<link rel="alternate" hreflang="en" href="[^"]*">', f'<link rel="alternate" hreflang="en" href="{url}?lang=en">')
     sub(r'<link rel="alternate" hreflang="x-default" href="[^"]*">', f'<link rel="alternate" hreflang="x-default" href="{url}?lang=en">')
-    sub(r'<meta name="(yandex|google)-site-verification"[^>]*>\n', '', count=0)
+    sub(r'<meta name="(?:google-site-verification|yandex(?:-site)?-verification|zen-verification)"[^>]*>\n', '', count=0)
     ld = [{"@context": "https://schema.org", "@type": "Service", "name": ru['crumb'], "serviceType": ru['crumb'],
            "provider": {"@id": f"{ORIGIN}/#service"}, "areaServed": ["RU", "Worldwide"], "url": url,
            "offers": {"@type": "Offer", "url": url, "priceCurrency": "RUB", "priceSpecification": {"@type": "PriceSpecification", "minPrice": rub, "priceCurrency": "RUB"}}},
@@ -163,6 +172,7 @@ def build(p):
                 'heroLead': c['lead'], 'ctaExplore': c['see'], 'lpExHeading': c['ex_h'], 'lpExDesc': c['ex_p'],
                 'lpExName': c['ex_name'], 'lpExDemo': 'Демо-данные' if lang == 'ru' else 'Sample data',
                 'lpTag': c['final_tag'], 'lpHeading': c['final_h'], 'lpDesc': c['final_p'],
+                **({'lpExOpen': c['ex_open'], 'lpExAlt': c['ex_alt']} if poster else {}),
                 **more_keys(p['slug'], lang), **demo_titles[lang]}
     if 'ex_h' not in ru:
         for c in (ru, en):
@@ -173,7 +183,7 @@ def build(p):
     s = s.replace('</script>\n<meta property="og:type"', '</script>\n<script type="application/ld+json">%s</script>\n<meta property="og:type"' % json.dumps(faq_ld, ensure_ascii=False), 1)
     sub(r'<meta charset="utf-8">\n', '<meta charset="utf-8">\n<script>window.LANDING=%s;window.LANDING_URL=%s;</script>\n'
         % (json.dumps(landing, ensure_ascii=False), json.dumps(url)))
-    sub(r'</style>', CSS + '</style>')
+    sub(r'</style>', CSS + (POSTER_CSS if poster else '') + '</style>')
 
     # ---- links: page lives one level down ----
     s = re.sub(r'(href|src)="(?!https?:|#|/|mailto:|data:|javascript:)([^"]+)"', r'\1="/\2"', s)
@@ -183,34 +193,46 @@ def build(p):
 
     # ---- hero static text (what Yandex reads) ----
     sub(r'<span data-i18n="heroTag">[^<]*</span>', f'<span data-i18n="heroTag">{ru["tag"]}</span>')
-    sub(r'<span class="q-fallback" data-i18n="heroTitleA">[^<]*</span>', f'<span class="q-fallback" data-i18n="heroTitleA">{ru.get("seo_q", ru["qs"][0])}</span>')
-    sub(r'<span class="sr-only q-seo" data-i18n="heroTitleA">[^<]*</span>', f'<span class="sr-only q-seo" data-i18n="heroTitleA">{ru.get("seo_q", ru["qs"][0])}</span>')
+    if len(ru['qs']) == len(en['qs']) == 1:
+        sub(r'<h1 class="hero-h1">.*?</h1>', f'<h1 class="hero-h1" data-i18n="heroTitleA">{e(ru["qs"][0])}</h1>')
+        sub(r'<div class="q-ctrl" id="qCtrl".*?</div>\n', '')
+    else:
+        sub(r'<span class="q-fallback" data-i18n="heroTitleA">[^<]*</span>', f'<span class="q-fallback" data-i18n="heroTitleA">{ru.get("seo_q", ru["qs"][0])}</span>')
+        sub(r'<span class="sr-only q-seo" data-i18n="heroTitleA">[^<]*</span>', f'<span class="sr-only q-seo" data-i18n="heroTitleA">{ru.get("seo_q", ru["qs"][0])}</span>')
     sub(r'<p class="hero-lead" data-i18n="heroLead">[^<]*</p>', f'<p class="hero-lead" data-i18n="heroLead">{ru["lead"]}</p>')
     sub(r'<a href="/#problems" class="light-btn"><span data-i18n="ctaExplore">[^<]*</span>',
         f'<a href="#example" class="light-btn"><span data-i18n="ctaExplore">{ru["see"]}</span>')
 
     # ---- body: drop problems, examples grid and calculator; add one example + enquiry ----
     sub(r'\n <section class="problems-section".*?\n </section>\n', '\n', re.S)
-    ex = p['example']
+    ex_media = f'''
+    <div class="lp-frame-in"><iframe id="lpFrame" src="/dashboards/{ex}/" title="{e(ru["ex_name"])}" loading="lazy"></iframe></div></div>
+   <script>if(window.PAGE_LANG==='en')document.getElementById('lpFrame').src='/dashboards/{ex}/?lang=en';</script>''' if ex else ''
+    if poster:
+        ex_media = f'''
+    <a class="lp-demo-poster" href="/dashboards/{ex}/" hreflang="ru">
+      <img src="{poster}" width="864" height="540" decoding="async" alt="{e(ru["ex_alt"])}" data-i18n-alt="lpExAlt">
+      <span class="light-btn"><span data-i18n="lpExOpen">{e(ru["ex_open"])}</span>{ARROW}</span>
+    </a></div>'''
     ex_block = f'''
  <section class="lp-example" id="example">
   <div class="container">
    <div class="showcase-intro"><div><h2 data-i18n="lpExHeading">{ru["ex_h"]}</h2></div><p class="section-description" data-i18n="lpExDesc">{ru["ex_p"]}</p></div>
-   <div class="lp-frame"><div class="lp-frame-bar"><b data-i18n="lpExName">{ru["ex_name"]}</b><span data-i18n="lpExDemo">Демо-данные</span></div>
-    <div class="lp-frame-in"><iframe id="lpFrame" src="/dashboards/{ex}/" title="{e(ru["ex_name"])}" loading="lazy"></iframe></div></div>
-   <script>if(window.PAGE_LANG==='en')document.getElementById('lpFrame').src='/dashboards/{ex}/?lang=en';</script>
+   <div class="lp-frame"><div class="lp-frame-bar"><b data-i18n="lpExName">{ru["ex_name"]}</b><span data-i18n="lpExDemo">Демо-данные</span></div>{ex_media}
   </div>
  </section>''' if ex else ''
     if not ex:
         s = s.replace('<a href="#example" class="light-btn">', '<a href="#more" class="light-btn">', 1)
     resources = ''
     if examples:
-        links = ''.join(f'<li><a href="/dashboards/{slug}/" data-svc data-i18n="lpResourceDemo{i}">{e(DASH[slug]["ru"]["h1"])}</a></li>'
-                        for i, slug in enumerate(examples))
+        links = []
+        for i, slug in enumerate(examples):
+            attrs = 'hreflang="ru"' if slug == ex and poster else 'data-svc'
+            links.append(f'<li><a href="/dashboards/{slug}/" {attrs} data-i18n="lpResourceDemo{i}">{e(DASH[slug]["ru"]["h1"])}</a></li>')
         resources += f'''
  <section class="lp-more"><div class="container">
   <h2 data-i18n="lpDemosHeading">Примеры дашбордов</h2>
-  <ul class="lp-resource-links">{links}</ul>
+  <ul class="lp-resource-links">{''.join(links)}</ul>
  </div></section>'''
     if posts:
         links = ''.join(f'<li><a href="/blog/{post["slug"]}/" lang="ru">{e(post["title"])}</a></li>' for post in posts)
