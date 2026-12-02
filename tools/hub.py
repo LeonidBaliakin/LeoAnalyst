@@ -3,11 +3,11 @@ Uses the blog page shell (tools/blog.py) and texts from tools/dash_seo.py.
 
     python3 tools/hub.py
 """
-import os, sys
+import html, os, sys
 from pathlib import Path
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from blog import base, cta, ORIGIN, BRAND, ROOT  # noqa: E402
+from blog import base, cta, ORIGIN, BRAND, ARROW, ROOT  # noqa: E402
 from dash_seo import DASH  # noqa: E402
 
 ORDER = ['finance', 'retail', 'beauty-salon', 'beauty-3d', 'dental', 'dental-3d', 'logistics', 'forwarding', 'sea-containers', 'construction', 'product-analytics', 'staff-crm']
@@ -21,6 +21,13 @@ DEMOS_3D = {
     'logistics': ('3D-дашборд автопарка', 'Выберите машину в 3D-парке, чтобы посмотреть её статус и показатели. Сравните расходы и маржу рейсов в отчёте.'),
     'sea-containers': ('3D-дашборд морских перевозок', 'Выберите судно на карте, чтобы посмотреть его маршрут. Сравните объём перевозок по портам и линиям в отчёте.'),
     'construction': ('3D-дашборд стройки', 'Нажмите на фасад, чтобы проверить сроки и смету. Через склад найдите задержанную поставку, а в офисе посмотрите ДДС.'),
+}
+DEMOS_3D_EN = {
+    'beauty-3d': ('3D beauty salon dashboard', 'Choose an area of the salon to see staff utilisation, revenue and supply use.'),
+    'dental-3d': ('3D dental clinic dashboard', 'Select a room to check dentist and chair utilisation. Reception shows appointment and visit metrics.'),
+    'logistics': ('3D fleet dashboard', 'Choose a truck to see its status and metrics. Compare trip costs and margins in the report.'),
+    'sea-containers': ('3D ocean freight dashboard', 'Select a vessel to see its route. Compare shipping volumes by port and carrier in the report.'),
+    'construction': ('3D construction site dashboard', 'Choose the facade to check the schedule and budget. Find the delayed delivery at the storage yard and open cash flow at the office.'),
 }
 
 CSS = '''<style>
@@ -76,12 +83,43 @@ def build_3d():
     url = f'{ORIGIN}/3d-dashboards/'
     title = 'Интерактивные 3D-дашборды для бизнеса'
     desc = 'Интерактивные 3D-дашборды с демо-данными: салон красоты, стоматология, автопарк, морские перевозки и стройка. Откройте отчёты прямо из 3D-сцены.'
+    en_title = 'Interactive 3D Business Dashboards'
+    en_desc = 'Explore five live 3D dashboards: beauty salon, dental clinic, fleet, ocean freight and construction. Open reports directly from the scene.'
+    translations = {
+        'ru': {
+            'galleryHome':'Главная', 'galleryCatalogue':'Примеры дашбордов', 'galleryTitle':'Интерактивные 3D‑дашборды для бизнеса',
+            'galleryIntro':'Откройте демо на вымышленных данных. Нажмите на кабинет, машину, судно или объект стройки в 3D-сцене, чтобы перейти к связанным показателям.',
+            'galleryOpen':'Открыть демо', 'galleryUse':'Когда 3D помогает читать отчёт',
+            'galleryUseText':'3D удобно, когда важно видеть, к какому помещению, машине или маршруту относятся цифры. Например, управляющий клиникой может выбрать кабинет на плане и сразу проверить его загрузку. Для сравнения показателей за период пригодятся графики и таблицы.',
+            'galleryConstructionIntro':'На стройке клик по фасаду открывает график работ и показывает, какой поставки не хватает.',
+            'galleryConstructionLink':'Дашборд для строительной компании',
+            'galleryCTA':'Покажем на цифрах, что происходит в вашем бизнесе',
+            'galleryCTADetail':'Созвонимся на 15 минут, разберём вашу ситуацию и назовём стоимость до начала работ.',
+        },
+        'en': {
+            'galleryHome':'Home', 'galleryCatalogue':'Dashboard examples', 'galleryTitle':en_title,
+            'galleryIntro':'Open a demo with sample data. Choose a room, a truck, a vessel or a construction area in the scene to see its metrics.',
+            'galleryOpen':'Open demo', 'galleryUse':'When a 3D view helps',
+            'galleryUseText':'A 3D view ties numbers to a room, vehicle or route. A clinic manager can choose a treatment room on the plan and check utilisation. Charts and tables make it easier to compare metrics over time.',
+            'galleryConstructionIntro':'Choose the facade on the construction site to see the work schedule and the delivery causing a delay.',
+            'galleryConstructionLink':'Construction company dashboard',
+            'galleryCTA':'See what is happening in your business',
+            'galleryCTADetail':'In a 15-minute call, we’ll review your situation and give you a price before any work starts.',
+        },
+    }
+    def copy(key, element='span'):
+        return f'<{element} data-i18n="{key}">{html.escape(translations["ru"][key])}</{element}>'
+
     cards = []
     for index, (slug, (name, scenario)) in enumerate(DEMOS_3D.items()):
         loading = 'eager' if index < 2 else 'lazy'
-        cards.append(f'''   <a class="post-card demo-3d-card" href="/dashboards/{slug}/">
+        card_title = f'galleryDemo{index}Title'
+        card_text = f'galleryDemo{index}Text'
+        translations['ru'][card_title], translations['ru'][card_text] = name, scenario
+        translations['en'][card_title], translations['en'][card_text] = DEMOS_3D_EN[slug]
+        cards.append(f'''   <a class="post-card demo-3d-card" href="/dashboards/{slug}/" data-svc>
      <img src="/3d-dashboards/media/{slug}.webp" width="864" height="540" alt="" loading="{loading}">
-     <div><h2>{name}</h2><p>{scenario}</p><span class="go">Открыть демо <span aria-hidden="true">→</span></span></div>
+     <div>{copy(card_title, "h2")}{copy(card_text, "p")}<span class="go">{copy("galleryOpen")} <span aria-hidden="true">→</span></span></div>
    </a>''')
     cards_html = '\n'.join(cards)
     content = f'''{CSS}
@@ -97,19 +135,23 @@ def build_3d():
  @media(max-width:600px){{.demo-3d-grid{{grid-template-columns:1fr;gap:16px}}}}
  </style>
  <section class="blog"><div class="container">
-  <div class="blog-head"><p class="blog-crumbs"><a href="/">Главная</a> / <a href="/dashboards/">Примеры дашбордов</a> / 3D</p>
-   <h1>Интерактивные <span style="white-space:nowrap">3D-дашборды</span> для бизнеса</h1>
-   <p>Откройте демо на вымышленных данных. Нажмите на кабинет, машину, судно или объект стройки в 3D-сцене, чтобы перейти к связанным показателям.</p>
+  <div class="blog-head"><p class="blog-crumbs"><a href="/">{copy("galleryHome")}</a> / <a href="/dashboards/">{copy("galleryCatalogue")}</a> / 3D</p>
+   {copy("galleryTitle", "h1")}
+   {copy("galleryIntro", "p")}
   </div>
   <div class="post-grid demo-3d-grid">
 {cards_html}
   </div>
   <div class="hub-text demo-3d-info">
-   <h2>Когда 3D помогает читать отчёт</h2>
-   <p>3D удобно, когда важно видеть, к какому помещению, машине или маршруту относятся цифры. Например, управляющий клиникой может выбрать кабинет на плане и сразу проверить его загрузку. Для сравнения показателей за период пригодятся графики и таблицы.</p>
-   <p>На стройке клик по фасаду открывает график работ и показывает, какой поставки не хватает. Подробнее о показателях и источниках данных читайте на странице <a href="/construction-analytics/">дашборда для строительной компании</a>.</p>
+   {copy("galleryUse", "h2")}
+   {copy("galleryUseText", "p")}
+   <p>{copy("galleryConstructionIntro")} <a href="/construction-analytics/" data-svc>{copy("galleryConstructionLink")}</a></p>
   </div>
- </div></section>{cta()}'''
+ </div></section>
+ <section class="blog-cta"><div class="container"><div class="blog-card">
+  <div>{copy("galleryCTA", "h2")}{copy("galleryCTADetail", "p")}</div>
+  <button type="button" class="solid-btn" data-open-lead><span data-i18n="ctaDiscuss">Оставить заявку</span>{ARROW}</button>
+ </div></div></section>'''
     ld = [
         {'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': title,
          'description': desc, 'url': url, 'inLanguage': 'ru',
@@ -121,9 +163,23 @@ def build_3d():
                                                    ('Примеры дашбордов', f'{ORIGIN}/dashboards/'),
                                                    (title, url)), start=1)]},
     ]
+    en_url = url+'?lang=en'
+    en_ld = [
+        {'@context':'https://schema.org', '@type':'CollectionPage', 'name':en_title,
+         'description':en_desc, 'url':en_url, 'inLanguage':'en',
+         'hasPart':[{'@type':'WebPage', 'name':name, 'url':f'{ORIGIN}/dashboards/{slug}/?lang=en'}
+                    for slug,(name,_) in DEMOS_3D_EN.items()]},
+        {'@context':'https://schema.org', '@type':'BreadcrumbList', 'itemListElement':[
+            {'@type':'ListItem', 'position':1, 'name':'AnalyticsBuild', 'item':f'{ORIGIN}/?lang=en'},
+            {'@type':'ListItem', 'position':2, 'name':'Dashboard examples', 'item':f'{ORIGIN}/dashboards/'},
+            {'@type':'ListItem', 'position':3, 'name':en_title, 'item':en_url},
+        ]},
+    ]
     destination = Path(ROOT, '3d-dashboards', 'index.html')
     destination.parent.mkdir(exist_ok=True)
-    destination.write_text(base(f'{title} — {len(DEMOS_3D)} демо | AnalyticsBuild', desc, url, ld, content), encoding='utf-8')
+    destination.write_text(base(f'{title} — {len(DEMOS_3D)} демо | AnalyticsBuild', desc, url, ld, content,
+                                en=(f'{en_title} | AnalyticsBuild', en_desc), translations=translations, en_ld=en_ld),
+                           encoding='utf-8')
     print('built /3d-dashboards/')
 
 

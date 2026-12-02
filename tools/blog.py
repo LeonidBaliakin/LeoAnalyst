@@ -51,7 +51,7 @@ CSS = '''
 '''
 
 
-def base(title, desc, url, ld, content, en=None):
+def base(title, desc, url, ld, content, en=None, translations=None, en_ld=None):
     s = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
     e = html.escape
 
@@ -69,11 +69,23 @@ def base(title, desc, url, ld, content, en=None):
     s = re.sub(r'<meta property="og:locale:alternate"[^>]*>\n', '', s)
     sub(r'<link rel="canonical" href="[^"]*" id="canonicalLink">', f'<link rel="canonical" href="{url}" id="canonicalLink">')
     sub(r'<link rel="alternate" hreflang="[^"]*" href="[^"]*">\n', '', count=0)
-    sub(r'<meta name="(yandex|google)-site-verification"[^>]*>\n', '', count=0)
+    sub(r'<meta name="(?:google-site-verification|yandex(?:-site)?-verification|zen-verification)"[^>]*>\n', '', count=0)
     sub(r'<script type="application/ld\+json" id="homeFaqLd">.*?</script>\n', '', re.S)
     sub(r'<script type="application/ld\+json">.*?</script>', f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>', re.S)
     over = {'pageTitle': full, 'pageDesc': desc}
-    over_en = {'pageTitle': en[0], 'pageDesc': en[1]} if en else over
+    over_en = {'pageTitle': en[0], 'pageDesc': en[1]} if en else over.copy()
+    if translations:
+        over.update(translations['ru'])
+        over_en.update(translations['en'])
+        alternates = ''.join(f'\n<link rel="alternate" hreflang="{lang}" href="{href}">'
+                             for lang, href in (('ru', url), ('en', url+'?lang=en'), ('x-default', url+'?lang=en')))
+        sub(r'<link rel="canonical" href="[^"]*" id="canonicalLink">', f'<link rel="canonical" href="{url}" id="canonicalLink">{alternates}')
+        sub(r'<meta property="og:locale" content="[^"]*">', '<meta property="og:locale" content="ru_RU">\n<meta property="og:locale:alternate" content="en_US">')
+    if en_ld:
+        schema = (f'<script type="application/ld+json" id="pageSchema">{json.dumps(ld, ensure_ascii=False)}</script>'
+                  f'<script>if(window.PAGE_LANG==="en")document.getElementById("pageSchema").textContent='
+                  f'JSON.stringify({json.dumps(en_ld, ensure_ascii=False)});</script>')
+        sub(r'<script type="application/ld\+json">.*?</script>', schema, re.S)
     force = '' if en else 'window.FORCE_LOCALE="ru";'
     sub(r'<meta charset="utf-8">\n', '<meta charset="utf-8">\n<script>%swindow.LANDING=%s;window.LANDING_URL=%s;</script>\n'
         % (force, json.dumps({'ru': over, 'en': over_en}, ensure_ascii=False), json.dumps(url)))

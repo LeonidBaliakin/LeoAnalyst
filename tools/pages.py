@@ -35,7 +35,7 @@ PAGES = {
    'ex_p': 'Sample data shows how a delayed delivery of 40 panels shifts glazing by nine days. Open the facade, yard or office in the 3D scene, or switch to the tabular view.',
    'ex_name': 'Horizont shopping centre construction',
    'ex_alt': '3D construction site with a facade, storage yard, crane and dump truck',
-   'ex_open': 'Open the 3D demo in Russian',
+   'ex_open': 'Open the 3D demo',
    'final_tag': 'FOR YOUR PROJECTS',
    'final_h': 'Build a dashboard for your sites',
    'final_p': 'Show us how you track your schedule, budget and deliveries. We will suggest metrics and estimate the data integration work.',

@@ -1,85 +1,33 @@
 /* Dashboard reports and interaction shared by the 3D and ordinary views. */
 (() => {
-  const sections = {
-    schedule: {
-      name:'График работ', zone:'Восточный фасад', value:'+9 дней', caption:'Панели: 80 из 120', color:'#c16938',
-      intro:'Каркас готов. Идёт монтаж витражных панелей. Следующая веха — закрытие теплового контура.',
-      reports:[{
-        name:'Готовность работ по этапам',
-        columns:['Этап','Вес этапа','План','Факт'],
-        rows:[
-          ['Подготовка и фундамент','10%','100%','100%'],
-          ['Каркас','35%','100%','100%'],
-          ['Фасад и кровля','25%','56%','36%'],
-          ['Инженерные сети','20%','10%','0%'],
-          ['Отделка','10%','0%','0%'],
-          ['Общая готовность','100%','61%','54%'],
-        ],
-        note:'Ближайшая веха: 12 июня по плану, 21 июня по прогнозу. Для завершения восточного фасада не хватает 40 панелей.',
-      },{
-        name:'Затраты по этапам',
-        columns:['Этап','Смета, млн ₽','Факт, млн ₽','Прогноз, млн ₽'],
-        rows:[['Подготовка и фундамент','60','59','59'],['Каркас','155','152','152'],['Фасад и кровля','110','51','124'],['Инженерные сети','95','0','103'],['Отделка','60','0','60'],['Итого','480','262','498']],
-        note:'Прогноз до завершения — 498 млн ₽. Превышение утверждённой сметы — 18 млн ₽.',
-      }],
-    },
-    office: {
-      name:'Финансы проекта', zone:'Офис', value:'БДР и ДДС', caption:'Прогноз 498 млн ₽', color:'#8271b0',
-      intro:'Расходы отражены по выполненным работам. Поступления и оплаты — по движению денег.',
-      reports:[{
-        name:'БДР · доходы и расходы',
-        columns:['Показатель','Факт с начала проекта','Прогноз на весь проект'],
-        rows:[['Выручка','285 млн ₽','540 млн ₽'],['Себестоимость работ','262 млн ₽','498 млн ₽'],['Финансовый результат','23 млн ₽','42 млн ₽']],
-        note:'Прогноз затрат = 262 млн ₽ фактических затрат + 236 млн ₽ на оставшиеся работы.',
-      },{
-        name:'ДДС · движение денежных средств',
-        columns:['Показатель','С начала проекта','Следующие 14 дней'],
-        rows:[['Входящий остаток','0 ₽','24 млн ₽'],['Поступления','268 млн ₽','20 млн ₽'],['Оплаты','244 млн ₽','33 млн ₽'],['Остаток на конец периода','24 млн ₽','11 млн ₽']],
-      }],
-    },
-    crew: {
-      name:'Персонал и подрядчики', zone:'Персонал', value:'4 бригады', caption:'42 из 48 человек', color:'#8271b0',
-      intro:'Люди и трудозатраты по дневной смене.',
-      reports:[{
-        name:'Выход бригад',
-        columns:['Бригада','План, чел.','На смене, чел.','Часы, план / факт'],
-        rows:[['Фасадчики','14','14','112 / 112'],['Монтажники','15','12','120 / 96'],['Подсобные рабочие','12','9','96 / 72'],['Техника и склад','7','7','56 / 56'],['Всего','48','42','384 / 336']],
-        note:'В смене на шесть человек меньше плана. План и факт часов показаны за полную смену в демо.',
-      }],
-    },
-    gate: {
-      name:'Проходная и выезды', zone:'КПП', value:'42 на смене', caption:'52 прохода за день', color:'#547d96',
-      intro:'Смена 08:00–17:00. Последние события проходной и учёт людей на площадке.',
-      reports:[{
-        name:'Учет смены',
-        columns:['Показатель','Человек'],
-        rows:[['План на смену','48'],['Вошли с начала смены','47'],['Вышли','5'],['Сейчас на площадке','42']],
-      },{
-        name:'Последние отметки',
-        columns:['Время','Кто или что','Событие'],
-        rows:[['10:18','Машинист крана','Вход'],['10:14','Самосвал С-12','Въезд со щебнем'],['10:05','Монтажник, бригада № 2','Выход']],
-      }],
-    },
-    stock: {
-      name:'Материалы и поставки', zone:'Склад', value:'80 из 120', caption:'Поставка 40 панелей задержана', color:'#5d8f72',
-      intro:'Остатки на площадке и потребность по графику на ближайшие семь дней.',
-      reports:[{
-        name:'Наличие и потребность',
-        columns:['Материал','На складе','Нужно','Ожидается'],
-        rows:[['Панели восточного фасада','80 шт.','120 шт.','40 шт. · задержка'],['Крепёж для фасада','430 шт.','360 шт.','—'],['Щебень','42 т','36 т','12 т · сегодня'],['Кабель','260 м','180 м','—']],
-        note:'80 панелей в наличии зарезервированы под восточный фасад. Задержанные 40 панелей в остаток не входят.',
-      }],
-    },
-    equipment: {
-      name:'Техника на площадке', zone:'Кран', value:'Подача панелей', caption:'Самосвал · щебень', color:'#a67b30',
-      intro:'Текущие задачи, работа и просто́й техники за дневную смену.',
-      reports:[{
-        name:'Работа техники',
-        columns:['Техника','Задача','Выполнено','Работа / простой'],
-        rows:[['Башенный кран','Подача панелей на фасад','12 подъёмов','3 ч 10 мин / 20 мин'],['Самосвал С-12','Щебень от КПП до разгрузки','4 рейса','2 ч 40 мин / 25 мин']],
-      }],
-    },
-  };
+  const {en,sections,ui} = window.CONSTRUCTION;
+  for (const node of document.querySelectorAll('[data-copy]')) {
+    node.textContent = ui[node.dataset.copy];
+  }
+  for (const node of document.querySelectorAll('[data-copy-aria]')) {
+    const label = ui[node.dataset.copyAria];
+    node.setAttribute('aria-label',label);
+    if (node.hasAttribute('title')) node.title = label;
+  }
+  if (en) {
+    for (const link of document.querySelectorAll('.dashboard-about-content a')) {
+      link.href += '?lang=en';
+    }
+  }
+  if (window.PAGE_LANG === 'en') {
+    const element = document.getElementById('dashboard-schema');
+    const schema = JSON.parse(element.textContent);
+    const metadata = JSON.parse(document.getElementById('seo-i18n').textContent).en;
+    schema.name = metadata.title;
+    schema.description = metadata.description;
+    schema.inLanguage = 'en';
+    schema.url += '?lang=en';
+    const crumbs = schema.breadcrumb.itemListElement;
+    crumbs[1].name = 'Dashboard examples';
+    crumbs[2].name = '3D construction dashboard';
+    crumbs[2].item = schema.url;
+    element.textContent = JSON.stringify(schema);
+  }
   const byId = id => document.getElementById(id);
   const world = byId('world');
   const labelRoot = byId('site-labels');
@@ -150,7 +98,7 @@
     needsLabelLayout = true;
   }
   function updateMotion() {
-    const action = paused ? 'Запустить движение' : 'Пауза движения';
+    const action = paused ? ui.play : ui.pause;
     motion.classList.toggle('paused',paused);
     motion.setAttribute('aria-label',action);
     motion.title = action;
@@ -176,7 +124,7 @@
     console.info('WebGL unavailable. Showing the construction report.',error.message);
     switchView('report');
     for (const button of document.querySelectorAll('[data-view="site"]')) button.disabled=true;
-    document.querySelector('.report-heading p').textContent = 'На этом устройстве открыта версия с таблицами · вымышленные данные';
+    document.querySelector('.report-heading p').textContent = ui.fallback;
     return;
   }
   const projected = new THREE.Vector3();
@@ -188,10 +136,10 @@
     button.type = 'button';
     button.className = 'label';
     button.dataset.section = id;
-    button.setAttribute('aria-label',`${section.zone}: ${section.value}. Открыть отчёт`);
+    button.setAttribute('aria-label',`${section.zone}: ${section.value}. ${ui.openReport}`);
     button.innerHTML = `<span class="lb"><small><i style="background:${section.color}"></i>${section.zone}</small>
       <b${id==='schedule'?' class="delayed"':''}>${section.value}</b><em>${section.caption}</em>
-      <span class="go" aria-hidden="true">Открыть →</span></span><span class="stem" aria-hidden="true"></span>`;
+      <span class="go" aria-hidden="true">${ui.open} →</span></span><span class="stem" aria-hidden="true"></span>`;
     labelRoot.append(button);
     return {id,button,anchor:sceneView.anchors[id]};
   });

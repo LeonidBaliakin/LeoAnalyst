@@ -17,7 +17,7 @@ DASH = {
   'manual_seo': True,
   'ru': {'h1': '3D-дашборд стройки ТЦ «Горизонт»',
          'card': 'График работ, смета, ДДС, персонал и поставки на интерактивной площадке торгового центра.'},
-  'en': {'h1': 'Construction site dashboard (Russian demo)'},
+  'en': {'h1': '3D construction site dashboard'},
  },
  'finance': {
   'service': ('/financial-dashboard/', 'Финансовый анализ бизнеса', 'Financial dashboard'),

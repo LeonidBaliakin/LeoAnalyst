@@ -210,7 +210,7 @@ def build(p):
    <script>if(window.PAGE_LANG==='en')document.getElementById('lpFrame').src='/dashboards/{ex}/?lang=en';</script>''' if ex else ''
     if poster:
         ex_media = f'''
-    <a class="lp-demo-poster" href="/dashboards/{ex}/" hreflang="ru">
+    <a class="lp-demo-poster" href="/dashboards/{ex}/" data-svc>
       <img src="{poster}" width="864" height="540" decoding="async" alt="{e(ru["ex_alt"])}" data-i18n-alt="lpExAlt">
       <span class="light-btn"><span data-i18n="lpExOpen">{e(ru["ex_open"])}</span>{ARROW}</span>
     </a></div>'''
@@ -225,14 +225,12 @@ def build(p):
         s = s.replace('<a href="#example" class="light-btn">', '<a href="#more" class="light-btn">', 1)
     resources = ''
     if examples:
-        links = []
-        for i, slug in enumerate(examples):
-            attrs = 'hreflang="ru"' if slug == ex and poster else 'data-svc'
-            links.append(f'<li><a href="/dashboards/{slug}/" {attrs} data-i18n="lpResourceDemo{i}">{e(DASH[slug]["ru"]["h1"])}</a></li>')
+        links = ''.join(f'<li><a href="/dashboards/{slug}/" data-svc data-i18n="lpResourceDemo{i}">{e(DASH[slug]["ru"]["h1"])}</a></li>'
+                        for i, slug in enumerate(examples))
         resources += f'''
  <section class="lp-more"><div class="container">
   <h2 data-i18n="lpDemosHeading">Примеры дашбордов</h2>
-  <ul class="lp-resource-links">{''.join(links)}</ul>
+  <ul class="lp-resource-links">{links}</ul>
  </div></section>'''
     if posts:
         links = ''.join(f'<li><a href="/blog/{post["slug"]}/" lang="ru">{e(post["title"])}</a></li>' for post in posts)
