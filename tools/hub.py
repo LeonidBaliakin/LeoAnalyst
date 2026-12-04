@@ -48,7 +48,8 @@ def build_catalogue():
  <section class="blog"><div class="container">
   <div class="blog-head"><p class="blog-crumbs"><a href="/">Главная</a> / Примеры дашбордов</p><h1>Примеры дашбордов для бизнеса</h1>
   <p>{len(ORDER)} интерактивных дашбордов для разных отраслей: финансы, торговля, салоны красоты, стоматология, логистика, стройка, продуктовая аналитика и команда. В примерах можно открывать отчёты, проверять показатели и менять параметры. Данные вымышленные.</p>
-  <p style="margin-top:16px"><a href="/3d-dashboards/">Смотреть примеры 3D-дашбордов →</a></p></div>
+  <p style="margin-top:16px"><a href="/3d-dashboards/">Смотреть примеры 3D-дашбордов →</a></p>
+  <p style="margin-top:12px"><a href="/dashboards/funnels/">Воронки продаж, сайта, подбора и маркетплейсов →</a></p></div>
   <div class="post-grid">
 {cards}
   </div>
@@ -67,8 +68,9 @@ def build_catalogue():
    <p>Создание дашборда под ключ - от 65 000 ₽, срок от 2 до 8 недель. Цена зависит от числа источников данных и разделов. Точную стоимость называем после первого созвона. Подробнее по направлениям: <a href="/management-reporting/">управленческая отчётность</a>, <a href="/financial-dashboard/">финансовый анализ</a>, <a href="/1c-power-bi/">дашборды из 1С и Power BI</a>, <a href="/sales-analytics/">аналитика продаж</a>, <a href="/logistics-analytics/">аналитика для логистики</a>, <a href="/dashboard-salona-krasoty/">дашборд для салона красоты</a>, <a href="/dashboard-stomatologii/">дашборд для стоматологии</a> и <a href="/construction-analytics/">дашборд для строительной компании</a>.</p>
   </div>
  </div></section>{cta()}'''
+    funnel_hub = {"@type": "WebPage", "name": "Примеры дашбордов по воронкам", "url": f"{ORIGIN}/dashboards/funnels/"}
     ld = [{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Примеры дашбордов для бизнеса", "url": url, "inLanguage": "ru",
-           "hasPart": [{"@type": "WebPage", "name": DASH[s]['ru']['h1'], "url": f"{ORIGIN}/dashboards/{s}/"} for s in ORDER]},
+           "hasPart": [{"@type": "WebPage", "name": DASH[s]['ru']['h1'], "url": f"{ORIGIN}/dashboards/{s}/"} for s in ORDER] + [funnel_hub]},
           {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
               {"@type": "ListItem", "position": 1, "name": BRAND, "item": f"{ORIGIN}/"},
               {"@type": "ListItem", "position": 2, "name": "Примеры дашбордов", "item": url}]}]

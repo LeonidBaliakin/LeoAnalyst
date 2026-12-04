@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f7fb">
+  <title>Воронка интернет-магазина | AnalyticsBuild</title>
+  <meta name="description" content="Демо воронки интернет-магазина от просмотра товара до оплаты. Сравните конверсию по устройствам и скачайте CSV.">
+  <link rel="canonical" href="https://analyticsbuild.com/dashboards/funnels/ecommerce/">
+  <link rel="alternate" hreflang="ru" href="https://analyticsbuild.com/dashboards/funnels/ecommerce/">
+  <link rel="alternate" hreflang="en" href="https://analyticsbuild.com/dashboards/funnels/ecommerce/?lang=en">
+  <link rel="alternate" hreflang="x-default" href="https://analyticsbuild.com/dashboards/funnels/ecommerce/?lang=en">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AnalyticsBuild">
+  <meta property="og:title" content="Воронка интернет-магазина | AnalyticsBuild">
+  <meta property="og:description" content="Демо воронки интернет-магазина от просмотра товара до оплаты. Сравните конверсию по устройствам и скачайте CSV.">
+  <meta property="og:url" content="https://analyticsbuild.com/dashboards/funnels/ecommerce/">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:image" content="https://analyticsbuild.com/og-image.png">
+  <script type="application/json" id="seo-i18n">{"ru":{"title":"Воронка интернет-магазина | AnalyticsBuild","description":"Демо воронки интернет-магазина от просмотра товара до оплаты. Сравните конверсию по устройствам и скачайте CSV."},"en":{"title":"Online store funnel | AnalyticsBuild","description":"Explore an ecommerce funnel from product view to payment, compare conversion by device and download a CSV."}}</script>
+  <script src="/dashboards/_shared/geo-locale.js?v=4"></script>
+  <link rel="stylesheet" href="/dashboards/funnels/funnel.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner" data-page-locale="ru" lang="ru">
+    <a class="skip" href="#main">К содержанию</a>
+    <a href="/" class="brand"><span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span>AnalyticsBuild</a>
+    <nav aria-label="Все дашборды"><a href="/dashboards/">Все дашборды</a><a href="/dashboards/funnels/">Все воронки</a></nav>
+  </div>
+  <div class="container header-inner" data-page-locale="en" lang="en">
+    <a class="skip" href="#main">Skip to content</a>
+    <a href="/?lang=en" class="brand"><span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span>AnalyticsBuild</a>
+    <nav aria-label="All dashboards"><a href="/dashboards/?lang=en">All dashboards</a><a href="/dashboards/funnels/?lang=en">All funnels</a></nav>
+  </div>
+</header>
+<main class="container" id="main" tabindex="-1">
+<div data-page-locale="ru" lang="ru">
+  <section class="page-intro">
+    <p class="eyebrow"><span></span>Демонстрационные данные</p>
+    <h1>Воронка интернет-магазина</h1>
+    <p>Сравните путь от карточки товара до покупки на разных устройствах. Проверьте отдельно добавление в корзину, оформление и оплату.</p>
+  </section>
+
+  <div class="toolbar" data-toolbar hidden>
+    <div class="segment-filter">
+      <label for="ru-segment">Устройство</label>
+      <select id="ru-segment" data-segment>
+        <option value="all">Все сегменты</option><option value="mobile">Смартфоны</option><option value="desktop">Компьютеры</option><option value="tablet">Планшеты</option>
+      </select>
+    </div>
+    <div class="export">
+      <button type="button" data-export aria-describedby="ru-csv-help"><span aria-hidden="true">↓</span> Скачать шаблон CSV</button>
+      <span id="ru-csv-help" class="visually-hidden">В CSV войдут этапы и показатели выбранного сегмента.</span>
+    </div>
+  </div>
+
+  <dl class="kpis" aria-live="polite">
+    <div><dt>Посмотрели товар</dt><dd data-kpi="start">3 600</dd></div>
+    <div><dt>Оплатившие</dt><dd data-kpi="end">180</dd></div>
+    <div class="conversion"><dt>Итоговая конверсия</dt><dd data-kpi="conversion">5,0 %</dd><dd class="kpi-note">Последний этап ÷ первый</dd></div>
+  </dl>
+
+  <div class="chart-grid">
+    <section class="panel chart" aria-labelledby="ru-chart">
+      <h2 id="ru-chart">Этапы воронки</h2>
+      <p class="panel-description">Длина полосы показывает долю от первого этапа. Выберите этап, чтобы посмотреть переход.</p>
+      <ol class="stages">
+        <li>
+          <button type="button" class="stage-button" data-stage="0" aria-pressed="false" disabled>
+            <span class="stage-name">Посмотрели товар</span><span class="chart-value"><b data-stage-count>3 600</b> <span data-stage-rate>100,0 %</span></span>
+            <span class="track" aria-hidden="true"><span class="bar" style="--value: 100.0000%"></span></span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="stage-button" data-stage="1" aria-pressed="true" disabled>
+            <span class="stage-name">Добавления в корзину</span><span class="chart-value"><b data-stage-count>720</b> <span data-stage-rate>20,0 %</span></span>
+            <span class="track" aria-hidden="true"><span class="bar" style="--value: 20.0000%"></span></span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="stage-button" data-stage="2" aria-pressed="false" disabled>
+            <span class="stage-name">Начало оформления</span><span class="chart-value"><b data-stage-count>360</b> <span data-stage-rate>10,0 %</span></span>
+            <span class="track" aria-hidden="true"><span class="bar" style="--value: 10.0000%"></span></span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="stage-button" data-stage="3" aria-pressed="false" disabled>
+            <span class="stage-name">Оплатившие</span><span class="chart-value"><b data-stage-count>180</b> <span data-stage-rate>5,0 %</span></span>
+            <span class="track" aria-hidden="true"><span class="bar" style="--value: 5.0000%"></span></span>
+          </button>
+        </li>
+      </ol>
+    </section>
+    <section class="diagnostic panel" aria-labelledby="ru-diagnostic">
+      <h2 id="ru-diagnostic">Выбранный этап</h2>
+      <div aria-live="polite">
+        <p class="transition" data-transition>Посмотрели товар → Добавления в корзину</p>
+        <dl class="transition-metrics">
+          <div><dt>От предыдущего</dt><dd data-transition-rate>20,0 %</dd></div>
+          <div><dt>Потеря</dt><dd data-transition-lost>2 880 · 80,0 %</dd></div>
+        </dl>
+        <h3>Что проверить</h3>
+        <p data-action-note>Проверьте наличие популярных вариантов, видимость кнопки и стоимость доставки на карточке.</p>
+        <p class="bottleneck">Максимальная потеря · %<br><strong data-bottleneck>Посмотрели товар → Добавления в корзину · 80,0 %</strong></p>
+      </div>
+    </section>
+  </div>
+
+  <section class="panel tables">
+    <h2 id="ru-stage-table">Таблица переходов</h2>
+    <div class="table-scroll" tabindex="0" role="region" aria-labelledby="ru-stage-table">
+      <table aria-labelledby="ru-stage-table">
+        <thead><tr><th scope="col">Этап</th><th scope="col">Количество</th><th scope="col">От предыдущего</th><th scope="col">От первого</th><th scope="col">Потеря</th></tr></thead>
+        <tbody>
+        <tr data-stage-row><th scope="row">Посмотрели товар</th><td>3 600</td><td>—</td><td>100,0 %</td><td>—</td></tr>
+        <tr data-stage-row><th scope="row">Добавления в корзину</th><td>720</td><td>20,0 %</td><td>20,0 %</td><td>2 880</td></tr>
+        <tr data-stage-row><th scope="row">Начало оформления</th><td>360</td><td>50,0 %</td><td>10,0 %</td><td>360</td></tr>
+        <tr data-stage-row><th scope="row">Оплатившие</th><td>180</td><td>50,0 %</td><td>5,0 %</td><td>180</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h2 id="ru-comparison-table">Сравнение сегментов</h2>
+    <div class="table-scroll" tabindex="0" role="region" aria-labelledby="ru-comparison-table">
+      <table aria-labelledby="ru-comparison-table">
+        <thead><tr><th scope="col">Устройство</th><th scope="col">Посмотрели товар</th><th scope="col">Оплатившие</th><th scope="col">Итоговая конверсия</th><th scope="col">Выручка по оплатам</th></tr></thead>
+        <tbody>
+        <tr data-segment-row="mobile"><th scope="row">Смартфоны</th><td>2 200</td><td>84</td><td>3,8 %</td><td>504 000 ₽</td></tr>
+        <tr data-segment-row="desktop"><th scope="row">Компьютеры</th><td>1 200</td><td>82</td><td>6,8 %</td><td>574 000 ₽</td></tr>
+        <tr data-segment-row="tablet"><th scope="row">Планшеты</th><td>200</td><td>14</td><td>7,0 %</td><td>98 000 ₽</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+  <section class="about">
+    <h2>Как читать отчёт</h2>
+    <p>В демо один покупатель попадает на каждый этап максимум один раз. Разрез определяется устройством первого просмотра. В рабочем отчёте полезно сверять события оформления с заказами и подтверждёнными платежами из магазина. Все числа вымышлены. В шаблонах CSV сохраняются показатели текущего сегмента.</p>
+    <a href="/blog/voronka-internet-magazina/">Читать статью <span aria-hidden="true">↗</span></a>
+  </section>
+</div>
+<div data-page-locale="en" lang="en">
+  <section class="page-intro">
+    <p class="eyebrow"><span></span>Sample data</p>
+    <h1>Online store funnel</h1>
+    <p>Compare the path from a product page to purchase by device. Inspect cart additions, checkout starts and payments separately.</p>
+  </section>
+
+  <div class="toolbar" data-toolbar hidden>
+    <div class="segment-filter">
+      <label for="en-segment">Device</label>
+      <select id="en-segment" data-segment>
+        <option value="all">All segments</option><option value="mobile">Mobile</option><option value="desktop">Desktop</option><option value="tablet">Tablet</option>
+      </select>
+    </div>
+    <div class="export">
+      <button type="button" data-export aria-describedby="en-csv-help"><span aria-hidden="true">↓</span> Download CSV template</button>
+      <span id="en-csv-help" class="visually-hidden">The CSV includes stages and metrics for the selected segment.</span>
+    </div>
+  </div>
+
+  <dl class="kpis" aria-live="polite">
+    <div><dt>Product viewers</dt><dd data-kpi="start">3,600</dd></div>
+    <div><dt>Paid shoppers</dt><dd data-kpi="end">180</dd></div>
+    <div class="conversion"><dt>Overall conversion</dt><dd data-kpi="conversion">5.0%</dd><dd class="kpi-note">Final stage ÷ first stage</dd></div>
+  </dl>
+
+  <div class="chart-grid">
+    <section class="panel chart" aria-labelledby="en-chart">
+      <h2 id="en-chart">Funnel stages</h2>
+      <p class="panel-description">Bar length represents the share of stage one. Select a stage to inspect its transition.</p>
+      <ol class="stages">
+        <li>
+          <button type="button" class="stage-button" data-stage="0" aria-pressed="false" disabled>
+            <span class="stage-name">Product viewers</span><span class="chart-value"><b data-stage-count>3,600</b> <span data-stage-rate>100.0%</span></span>
+            <span class="track" aria-hidden="true"><span class="bar" style="--value: 100.0000%"></span></span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="stage-button" data-stage="1" aria-pressed="true" disabled>
+            <span class="stage-name">Added to cart</span><span class="chart-value"><b data-stage-count>720</b> <span data-stage-rate>20.0%</span></span>
+            <span class="track" aria-hidden="true"><span class="bar" style="--value: 20.0000%"></span></span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="stage-button" data-stage="2" aria-pressed="false" disabled>
+            <span class="stage-name">Started checkout</span><span class="chart-value"><b data-stage-count>360</b> <span data-stage-rate>10.0%</span></span>
+            <span class="track" aria-hidden="true"><span class="bar" style="--value: 10.0000%"></span></span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="stage-button" data-stage="3" aria-pressed="false" disabled>
+            <span class="stage-name">Paid shoppers</span><span class="chart-value"><b data-stage-count>180</b> <span data-stage-rate>5.0%</span></span>
+            <span class="track" aria-hidden="true"><span class="bar" style="--value: 5.0000%"></span></span>
+          </button>
+        </li>
+      </ol>
+    </section>
+    <section class="diagnostic panel" aria-labelledby="en-diagnostic">
+      <h2 id="en-diagnostic">Selected stage</h2>
+      <div aria-live="polite">
+        <p class="transition" data-transition>Product viewers → Added to cart</p>
+        <dl class="transition-metrics">
+          <div><dt>From previous</dt><dd data-transition-rate>20.0%</dd></div>
+          <div><dt>Drop-off</dt><dd data-transition-lost>2,880 · 80.0%</dd></div>
+        </dl>
+        <h3>What to check</h3>
+        <p data-action-note>Check availability of popular variants, add-to-cart visibility and delivery information on product pages.</p>
+        <p class="bottleneck">Largest drop-off · %<br><strong data-bottleneck>Product viewers → Added to cart · 80.0%</strong></p>
+      </div>
+    </section>
+  </div>
+
+  <section class="panel tables">
+    <h2 id="en-stage-table">Stage conversion table</h2>
+    <div class="table-scroll" tabindex="0" role="region" aria-labelledby="en-stage-table">
+      <table aria-labelledby="en-stage-table">
+        <thead><tr><th scope="col">Stage</th><th scope="col">Count</th><th scope="col">From previous</th><th scope="col">From first</th><th scope="col">Drop-off</th></tr></thead>
+        <tbody>
+        <tr data-stage-row><th scope="row">Product viewers</th><td>3,600</td><td>—</td><td>100.0%</td><td>—</td></tr>
+        <tr data-stage-row><th scope="row">Added to cart</th><td>720</td><td>20.0%</td><td>20.0%</td><td>2,880</td></tr>
+        <tr data-stage-row><th scope="row">Started checkout</th><td>360</td><td>50.0%</td><td>10.0%</td><td>360</td></tr>
+        <tr data-stage-row><th scope="row">Paid shoppers</th><td>180</td><td>50.0%</td><td>5.0%</td><td>180</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h2 id="en-comparison-table">Segment comparison</h2>
+    <div class="table-scroll" tabindex="0" role="region" aria-labelledby="en-comparison-table">
+      <table aria-labelledby="en-comparison-table">
+        <thead><tr><th scope="col">Device</th><th scope="col">Product viewers</th><th scope="col">Paid shoppers</th><th scope="col">Overall conversion</th><th scope="col">Paid revenue</th></tr></thead>
+        <tbody>
+        <tr data-segment-row="mobile"><th scope="row">Mobile</th><td>2,200</td><td>84</td><td>3.8%</td><td>$5,040</td></tr>
+        <tr data-segment-row="desktop"><th scope="row">Desktop</th><td>1,200</td><td>82</td><td>6.8%</td><td>$5,740</td></tr>
+        <tr data-segment-row="tablet"><th scope="row">Tablet</th><td>200</td><td>14</td><td>7.0%</td><td>$980</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+  <section class="about">
+    <h2>How to read the report</h2>
+    <p>A shopper is counted once per stage in the demo. The device segment comes from their first product view. For a live report, reconcile checkout events against store orders and confirmed payments. All figures are synthetic. CSV templates contain the metrics for the active segment.</p>
+    <a href="/blog/voronka-internet-magazina/?lang=en">Read the guide <span aria-hidden="true">↗</span></a>
+  </section>
+</div>
+</main>
+<footer>
+<div class="container site-footer" data-page-locale="ru" lang="ru">
+  <a href="/blog/">Статьи по аналитике</a>
+  <a href="/sales-analytics/">Аналитика продаж</a>
+  <a href="/management-reporting/">Управленческая отчётность</a>
+</div>
+<div class="container site-footer" data-page-locale="en" lang="en">
+  <a href="/blog/?lang=en">Analytics articles</a>
+  <a href="/sales-analytics/?lang=en">Sales analytics services</a>
+  <a href="/management-reporting/?lang=en">Management reporting</a>
+</div>
+</footer>
+<script type="application/json" id="funnel-data">{"title":{"ru":"Воронка интернет-магазина","en":"Online store funnel"},"dimension":{"ru":"Устройство","en":"Device"},"stages":[{"name":{"ru":"Посмотрели товар","en":"Product viewers"},"action":{"ru":"Проверьте, что события просмотра передают идентификатор товара и посетителя.","en":"Check that product-view events carry both product and visitor IDs."}},{"name":{"ru":"Добавления в корзину","en":"Added to cart"},"action":{"ru":"Проверьте наличие популярных вариантов, видимость кнопки и стоимость доставки на карточке.","en":"Check availability of popular variants, add-to-cart visibility and delivery information on product pages."}},{"name":{"ru":"Начало оформления","en":"Started checkout"},"action":{"ru":"Попробуйте перейти к оформлению как гость и проверьте, видна ли итоговая стоимость.","en":"Try checking out as a guest and check whether the final cost is visible."}},{"name":{"ru":"Оплатившие","en":"Paid shoppers"},"action":{"ru":"Сопоставьте отказы с ошибками платёжных методов и полями формы по устройствам.","en":"Match drop-offs against payment errors and form fields by device."}}],"segments":[{"key":"mobile","name":{"ru":"Смартфоны","en":"Mobile"},"counts":[2200,425,190,84],"amounts":[[504000,5040]]},{"key":"desktop","name":{"ru":"Компьютеры","en":"Desktop"},"counts":[1200,245,144,82],"amounts":[[574000,5740]]},{"key":"tablet","name":{"ru":"Планшеты","en":"Tablet"},"counts":[200,50,26,14],"amounts":[[98000,980]]}],"metrics":[{"ru":"Выручка по оплатам","en":"Paid revenue"}],"slug":"ecommerce","labels":{"catalog":{"ru":"Все дашборды","en":"All dashboards"},"demo":{"ru":"Демонстрационные данные","en":"Sample data"},"all":{"ru":"Все сегменты","en":"All segments"},"article":{"ru":"Читать статью","en":"Read the guide"},"articles":{"ru":"Статьи по аналитике","en":"Analytics articles"},"service":{"ru":"Аналитика продаж","en":"Sales analytics services"},"reporting":{"ru":"Управленческая отчётность","en":"Management reporting"},"export":{"ru":"Скачать шаблон CSV","en":"Download CSV template"},"export_help":{"ru":"В CSV войдут этапы и показатели выбранного сегмента.","en":"The CSV includes stages and metrics for the selected segment."},"conversion":{"ru":"Итоговая конверсия","en":"Overall conversion"},"conversion_help":{"ru":"Последний этап ÷ первый","en":"Final stage ÷ first stage"},"flow":{"ru":"Этапы воронки","en":"Funnel stages"},"hint":{"ru":"Длина полосы показывает долю от первого этапа. Выберите этап, чтобы посмотреть переход.","en":"Bar length represents the share of stage one. Select a stage to inspect its transition."},"dropoff":{"ru":"Максимальная потеря · %","en":"Largest drop-off · %"},"selected":{"ru":"Выбранный этап","en":"Selected stage"},"action":{"ru":"Что проверить","en":"What to check"},"stage":{"ru":"Этап","en":"Stage"},"count":{"ru":"Количество","en":"Count"},"step":{"ru":"От предыдущего","en":"From previous"},"overall":{"ru":"От первого","en":"From first"},"lost":{"ru":"Потеря","en":"Drop-off"},"table":{"ru":"Таблица переходов","en":"Stage conversion table"},"compare":{"ru":"Сравнение сегментов","en":"Segment comparison"},"roas":{"ru":"ROAS","en":"ROAS"},"about":{"ru":"Как читать отчёт","en":"How to read the report"},"dash_link":{"ru":"Все воронки","en":"All funnels"},"skip":{"ru":"К содержанию","en":"Skip to content"},"data_note":{"ru":"Все числа вымышлены. В шаблонах CSV сохраняются показатели текущего сегмента.","en":"All figures are synthetic. CSV templates contain the metrics for the active segment."}},"roas":false}</script>
+<script src="/dashboards/funnels/funnel.js" defer></script>
+</body>
+</html>

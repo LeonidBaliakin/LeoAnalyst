@@ -1,17 +1,33 @@
 """Builds the blog (/blog/ and /blog/<slug>/) as trimmed copies of the home page.
-Russian only. Posts live in tools/posts.py.
+Posts live in tools/posts.py and the two funnel post modules.
 
     python3 tools/blog.py
 """
 import json, os, re, sys, html
+from datetime import date
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from posts import POSTS  # noqa: E402
+from funnel_sales_posts import FUNNEL_SALES_POSTS  # noqa: E402
+from funnel_industry_posts import FUNNEL_INDUSTRY_POSTS  # noqa: E402
 
 ORIGIN = 'https://analyticsbuild.com'
 BRAND = 'Сайты и Аналитика'
 ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>'
+FUNNEL_POSTS = FUNNEL_SALES_POSTS + FUNNEL_INDUSTRY_POSTS
+CTA_COPY = {
+    'ru': {
+        'blogCtaTitle': 'Покажем на цифрах, что происходит в вашем бизнесе',
+        'blogCtaText': 'Созвонимся на 15 минут, разберём вашу ситуацию и назовём стоимость до начала работ.',
+        'blogCtaButton': 'Оставить заявку',
+    },
+    'en': {
+        'blogCtaTitle': 'See what is happening in your business',
+        'blogCtaText': 'Book a 15-minute call to discuss your goals and get a quote before we start.',
+        'blogCtaButton': 'Get in touch',
+    },
+}
 CSS = '''
 /* blog */
 .blog{padding:40px 0 24px}
@@ -84,7 +100,8 @@ def base(title, desc, url, ld, content, en=None, translations=None, en_ld=None):
     if en_ld:
         schema = (f'<script type="application/ld+json" id="pageSchema">{json.dumps(ld, ensure_ascii=False)}</script>'
                   f'<script>if(window.PAGE_LANG==="en")document.getElementById("pageSchema").textContent='
-                  f'JSON.stringify({json.dumps(en_ld, ensure_ascii=False)});</script>')
+                  f'JSON.stringify({json.dumps(en_ld, ensure_ascii=False)});'
+                  'document.querySelector(\'meta[property="og:url"]\').content=document.getElementById("canonicalLink").href;</script>')
         sub(r'<script type="application/ld\+json">.*?</script>', schema, re.S)
     force = '' if en else 'window.FORCE_LOCALE="ru";'
     sub(r'<meta charset="utf-8">\n', '<meta charset="utf-8">\n<script>%swindow.LANDING=%s;window.LANDING_URL=%s;</script>\n'
@@ -100,31 +117,113 @@ def base(title, desc, url, ld, content, en=None, translations=None, en_ld=None):
     return s
 
 
-def cta():
+def cta(localized=False):
+    copy = CTA_COPY['ru']
+    i18n = (lambda key: f' data-i18n="{key}"') if localized else (lambda key: '')
     return f'''
  <section class="blog-cta"><div class="container"><div class="blog-card">
-  <div><h2>Покажем на цифрах, что происходит в вашем бизнесе</h2><p>Созвонимся на 15 минут, разберём вашу ситуацию и назовём стоимость до начала работ.</p></div>
-  <button type="button" class="solid-btn" data-open-lead><span>Оставить заявку</span>{ARROW}</button>
+  <div><h2{i18n('blogCtaTitle')}>{copy['blogCtaTitle']}</h2><p{i18n('blogCtaText')}>{copy['blogCtaText']}</p></div>
+  <button type="button" class="solid-btn" data-open-lead><span{i18n('blogCtaButton')}>{copy['blogCtaButton']}</span>{ARROW}</button>
  </div></div></section>'''
+
+
+def localized_blog(url, ru, en, ru_schema, en_schema, ru_content, en_content):
+    content = (f'<div id="blog-content">{ru_content}</div>'
+               f'<template id="blog-content-en">{en_content}</template>'
+               '<script src="/blog/locale.js" defer></script>' + cta(localized=True))
+    return base(ru['title'], ru['desc'], url, ru_schema, content,
+                en=(en['title'], en['desc']), translations=CTA_COPY, en_ld=en_schema)
 
 
 def build_index():
     url = f'{ORIGIN}/blog/'
-    cards = '\n'.join(f'''   <a class="post-card" href="/blog/{p["slug"]}/"><span class="post-tag">{p["tag"]}</span><b>{p["title"]}</b><span class="d">{p["desc"]}</span><span class="post-meta">{p["date_ru"]} · {p["read"]}</span></a>''' for p in POSTS)
-    content = f'''
+    def index_copy(lang):
+        en = lang == 'en'
+        articles = FUNNEL_POSTS if en else FUNNEL_POSTS + POSTS
+        home, name = ('Home', 'Articles') if en else ('Главная', 'Статьи')
+        title = 'Business analytics articles and funnel guides' if en else 'Статьи о цифрах в бизнесе: прибыль, продажи, отчёты'
+        desc = ('Practical guides with sample dashboards for sales, ecommerce, marketing, recruitment and marketplaces.'
+                if en else 'Практические статьи о воронках, прибыли, продажах и управленческой отчётности. Примеры расчётов и дашбордов для бизнеса.')
+        hub_label = 'Explore funnel dashboards →' if en else 'Смотреть дашборды по воронкам →'
+        suffix = '?lang=en' if en else ''
+        summaries = [(p, p['en'] if en else p) for p in articles]
+        cards = '\n'.join(
+            f'''   <a class="post-card" href="/blog/{p["slug"]}/{suffix}"><span class="post-tag">{html.escape(copy["tag"])}</span><b>{html.escape(copy["title"])}</b><span class="d">{html.escape(copy["desc"])}</span><span class="post-meta">{article_date(p, en)} · {html.escape(copy["read"])}</span></a>''' for p, copy in summaries)
+        content = f'''
  <section class="blog"><div class="container">
-  <div class="blog-head"><p class="blog-crumbs"><a href="/">Главная</a> / Статьи</p><h1>Статьи</h1>
-  <p>Простым языком о цифрах в бизнесе: прибыль, деньги, продажи, отчёты и дашборды. Без воды и сложных терминов.</p></div>
+  <div class="blog-head"><p class="blog-crumbs"><a href="/{suffix}">{home}</a> / {name}</p><h1>{name}</h1>
+  <p>{desc}</p><p style="margin-top:14px"><a href="/dashboards/funnels/{suffix}">{hub_label}</a></p></div>
   <div class="post-grid">
 {cards}
   </div>
- </div></section>{cta()}'''
-    ld = [{"@context": "https://schema.org", "@type": "Blog", "name": f"Статьи - {BRAND}", "url": url, "inLanguage": "ru",
-           "blogPost": [{"@type": "BlogPosting", "headline": p['title'], "url": f"{ORIGIN}/blog/{p['slug']}/", "datePublished": p['date']} for p in POSTS]},
-          {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
-              {"@type": "ListItem", "position": 1, "name": BRAND, "item": f"{ORIGIN}/"},
-              {"@type": "ListItem", "position": 2, "name": "Статьи", "item": url}]}]
-    return base('Статьи о цифрах в бизнесе: прибыль, продажи, отчёты', 'Статьи простым языком о прибыли, деньгах, продажах, управленческой отчётности и дашбордах для владельцев и руководителей бизнеса.', url, ld, content)
+ </div></section>'''
+        ld = [
+            {"@context": "https://schema.org", "@type": "Blog", "name": name, "url": url + suffix, "inLanguage": lang,
+             "blogPost": [{"@type": "BlogPosting", "headline": copy['title'],
+                           "url": f"{ORIGIN}/blog/{p['slug']}/{suffix}", "datePublished": p['date']} for p, copy in summaries]},
+            blog_breadcrumbs(name, url + suffix, suffix),
+        ]
+        return {'title': title, 'desc': desc}, ld, content
+
+    ru, ru_ld, ru_content = index_copy('ru')
+    en, en_ld, en_content = index_copy('en')
+    return localized_blog(url, ru, en, ru_ld, en_ld, ru_content, en_content)
+
+
+def blog_breadcrumbs(name, url, suffix, article_title=None):
+    items = [(BRAND if not suffix else 'AnalyticsBuild', ORIGIN + '/' + suffix), (name, ORIGIN + '/blog/' + suffix)]
+    if article_title:
+        items.append((article_title, url))
+    return {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": i, "name": label, "item": link}
+        for i, (label, link) in enumerate(items, start=1)]}
+
+
+def article_date(p, en):
+    if not en:
+        return p['date_ru']
+    published = date.fromisoformat(p['date'])
+    return f'{published:%B} {published.day}, {published.year}'
+
+
+def build_funnel_post(p):
+    url = f'{ORIGIN}/blog/{p["slug"]}/'
+
+    def post_copy(lang):
+        is_en = lang == 'en'
+        copy = p['en'] if is_en else p
+        suffix = '?lang=en' if is_en else ''
+        home, articles = ('Home', 'Articles') if is_en else ('Главная', 'Статьи')
+        hub = 'All funnel dashboards' if is_en else 'Все дашборды по воронкам'
+        service_label = 'How we help' if is_en else 'Как мы помогаем'
+        author = 'Leonid Baliakin' if is_en else 'Леонид Балякин'
+        author_caption = 'By' if is_en else 'Автор'
+        href, service_title, service_text = copy['service']
+        e = html.escape
+        content = f'''
+ <section class="blog"><div class="container">
+  <article class="post">
+   <div class="blog-head"><p class="blog-crumbs"><a href="/{suffix}">{home}</a> / <a href="/blog/{suffix}">{articles}</a> / {e(copy["tag"])}</p>
+    <h1>{e(copy["title"])}</h1><p class="post-meta" style="margin:0 0 18px"><time datetime="{p["date"]}">{article_date(p, is_en)}</time> · {e(copy["read"])} · {author_caption} <a href="/about/{suffix}">{author}</a></p>
+    <p class="post-lead">{e(copy["lead"])}</p>
+   </div>
+   <div class="post-body">{copy["body"]}<p><a href="/dashboards/funnels/{suffix}">{hub} →</a></p></div>
+   <aside class="post-service"><div><small>{service_label}</small><p>{e(service_text)}</p></div><a class="light-btn" href="{e(href)}"><span>{e(service_title)}</span>{ARROW}</a></aside>
+  </article>
+ </div></section>'''
+        ld = [
+            {"@context": "https://schema.org", "@type": "BlogPosting", "headline": copy['title'], "description": copy['desc'],
+             "datePublished": p['date'], "dateModified": p.get('modified', p['date']), "inLanguage": lang,
+             "mainEntityOfPage": url + suffix, "image": f"{ORIGIN}/og-image.png",
+             "author": {"@type": "Person", "@id": f"{ORIGIN}/about/#person", "name": author, "url": f"{ORIGIN}/about/{suffix}"},
+             "publisher": {"@type": "Organization", "name": "AnalyticsBuild", "url": f"{ORIGIN}/{suffix}"}},
+            blog_breadcrumbs(articles, url + suffix, suffix, copy['title']),
+        ]
+        return ld, content
+
+    ru_ld, ru_content = post_copy('ru')
+    en_ld, en_content = post_copy('en')
+    return localized_blog(url, p, p['en'], ru_ld, en_ld, ru_content, en_content)
 
 
 def build_post(p):
@@ -162,7 +261,11 @@ def main():
         d = os.path.join(ROOT, 'blog', p['slug'])
         os.makedirs(d, exist_ok=True)
         open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(build_post(p))
-    print('built blog:', len(POSTS), 'posts')
+    for p in FUNNEL_POSTS:
+        d = os.path.join(ROOT, 'blog', p['slug'])
+        os.makedirs(d, exist_ok=True)
+        open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(build_funnel_post(p))
+    print('built blog:', len(POSTS) + len(FUNNEL_POSTS), 'posts')
 
 
 if __name__ == '__main__':

@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f7fb">
+  <title>Воронка подбора персонала | AnalyticsBuild</title>
+  <meta name="description" content="Интерактивная воронка найма от отклика до выхода сотрудника. Сравните конверсию по источникам кандидатов.">
+  <link rel="canonical" href="https://analyticsbuild.com/dashboards/funnels/hiring/">
+  <link rel="alternate" hreflang="ru" href="https://analyticsbuild.com/dashboards/funnels/hiring/">
+  <link rel="alternate" hreflang="en" href="https://analyticsbuild.com/dashboards/funnels/hiring/?lang=en">
+  <link rel="alternate" hreflang="x-default" href="https://analyticsbuild.com/dashboards/funnels/hiring/?lang=en">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AnalyticsBuild">
+  <meta property="og:title" content="Воронка подбора персонала | AnalyticsBuild">
+  <meta property="og:description" content="Интерактивная воронка найма от отклика до выхода сотрудника. Сравните конверсию по источникам кандидатов.">
+  <meta property="og:url" content="https://analyticsbuild.com/dashboards/funnels/hiring/">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:image" content="https://analyticsbuild.com/og-image.png">
+  <script type="application/json" id="seo-i18n">{"ru":{"title":"Воронка подбора персонала | AnalyticsBuild","description":"Интерактивная воронка найма от отклика до выхода сотрудника. Сравните конверсию по источникам кандидатов."},"en":{"title":"Recruitment funnel | AnalyticsBuild","description":"Explore a hiring funnel from application to start date and compare conversion by candidate source."}}</script>
+  <script src="/dashboards/_shared/geo-locale.js?v=4"></script>
+  <link rel="stylesheet" href="/dashboards/funnels/funnel.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner" data-page-locale="ru" lang="ru">
+    <a class="skip" href="#main">К содержанию</a>
+    <a href="/" class="brand"><span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span>AnalyticsBuild</a>
+    <nav aria-label="Все дашборды"><a href="/dashboards/">Все дашборды</a><a href="/dashboards/funnels/">Все воронки</a></nav>
+  </div>
+  <div class="container header-inner" data-page-locale="en" lang="en">
+    <a class="skip" href="#main">Skip to content</a>
+    <a href="/?lang=en" class="brand"><span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span>AnalyticsBuild</a>
+    <nav aria-label="All dashboards"><a href="/dashboards/?lang=en">All dashboards</a><a href="/dashboards/funnels/?lang=en">All funnels</a></nav>
+  </div>
+</header>
+<main class="container" id="main" tabindex="-1">
+<div data-page-locale="ru" lang="ru">
+  <section class="page-intro">
+    <p class="eyebrow"><span></span>Демонстрационные данные</p>
+    <h1>Воронка подбора персонала</h1>
+    <p>Сравните источники откликов и найдите этап, на котором чаще всего выбывают кандидаты, от скрининга до выхода на работу.</p>
+  </section>
+
+  <div class="toolbar" data-toolbar hidden>
+    <div class="segment-filter">
+      <label for="ru-segment">Источник кандидата</label>
+      <select id="ru-segment" data-segment>
+        <option value="all">Все сегменты</option><option value="boards">Сайты вакансий</option><option value="careers">Карьерный сайт</option><option value="referrals">Рекомендации</option>
+      </select>
+    </div>
+    <div class="export">
+      <button type="button" data-export aria-describedby="ru-csv-help"><span aria-hidden="true">↓</span> Скачать шаблон CSV</button>
+      <span id="ru-csv-help" class="visually-hidden">В CSV войдут этапы и показатели выбранного сегмента.</span>
+    </div>
+  </div>
+
+  <dl class="kpis" aria-live="polite">
+    <div><dt>Отклики</dt><dd data-kpi="start">240</dd></div>
+    <div><dt>Выходы</dt><dd data-kpi="end">8</dd></div>
+    <div class="conversion"><dt>Итоговая конверсия</dt><dd data-kpi="conversion">3,3 %</dd><dd class="kpi-note">Последний этап ÷ первый</dd></div>
+  </dl>
+
+  <div class="chart-grid">
+    <section class="panel chart" aria-labelledby="ru-chart">
+      <h2 id="ru-chart">Этапы воронки</h2>
+      <p class="panel-description">Длина полосы показывает долю от первого этапа. Выберите этап, чтобы посмотреть переход.</p>
+      <ol class="stages">
+        <li>
+          <button type="button" class="stage-button" data-stage="0" aria-pressed="false" disabled>
+            <span class="stage-name">Отклики</span><span class="chart-value"><b data-stage-count>240</b> <span data-stage-rate>100,0 %</span></span>
+            <span class="track" aria-hidden="true"><span class="bar" style="--value: 100.0000%"></span></span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="stage-button" data-stage="1" aria-pressed="true" disabled>
+            <span class="stage-name">Скрининг</span><span class="chart-value"><b data-stage-count>72</b> <span data-stage-rate>30,0 %</span></span>
+            <span class="track" aria-hidden="true"><span class="bar" style="--value: 30.0000%"></span></span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="stage-button" data-stage="2" aria-pressed="false" disabled>
+            <span class="stage-name">Собеседования</span><span class="chart-value"><b data-stage-count>36</b> <span data-stage-rate>15,0 %</span></span>
+            <span class="track" aria-hidden="true"><span class="bar" style="--value: 15.0000%"></span></span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="stage-button" data-stage="3" aria-pressed="false" disabled>
+            <span class="stage-name">Офферы</span><span class="chart-value"><b data-stage-count>12</b> <span data-stage-rate>5,0 %</span></span>
+            <span class="track" aria-hidden="true"><span class="bar" style="--value: 5.0000%"></span></span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="stage-button" data-stage="4" aria-pressed="false" disabled>
+            <span class="stage-name">Выходы</span><span class="chart-value"><b data-stage-count>8</b> <span data-stage-rate>3,3 %</span></span>
+            <span class="track" aria-hidden="true"><span class="bar" style="--value: 3.3333%"></span></span>
+          </button>
+        </li>
+      </ol>
+    </section>
+    <section class="diagnostic panel" aria-labelledby="ru-diagnostic">
+      <h2 id="ru-diagnostic">Выбранный этап</h2>
+      <div aria-live="polite">
+        <p class="transition" data-transition>Отклики → Скрининг</p>
+        <dl class="transition-metrics">
+          <div><dt>От предыдущего</dt><dd data-transition-rate>30,0 %</dd></div>
+          <div><dt>Потеря</dt><dd data-transition-lost>168 · 70,0 %</dd></div>
+        </dl>
+        <h3>Что проверить</h3>
+        <p data-action-note>Проверьте скорость обработки откликов и требования, которые отсекают больше всего кандидатов.</p>
+        <p class="bottleneck">Максимальная потеря · %<br><strong data-bottleneck>Отклики → Скрининг · 70,0 %</strong></p>
+      </div>
+    </section>
+  </div>
+
+  <section class="panel tables">
+    <h2 id="ru-stage-table">Таблица переходов</h2>
+    <div class="table-scroll" tabindex="0" role="region" aria-labelledby="ru-stage-table">
+      <table aria-labelledby="ru-stage-table">
+        <thead><tr><th scope="col">Этап</th><th scope="col">Количество</th><th scope="col">От предыдущего</th><th scope="col">От первого</th><th scope="col">Потеря</th></tr></thead>
+        <tbody>
+        <tr data-stage-row><th scope="row">Отклики</th><td>240</td><td>—</td><td>100,0 %</td><td>—</td></tr>
+        <tr data-stage-row><th scope="row">Скрининг</th><td>72</td><td>30,0 %</td><td>30,0 %</td><td>168</td></tr>
+        <tr data-stage-row><th scope="row">Собеседования</th><td>36</td><td>50,0 %</td><td>15,0 %</td><td>36</td></tr>
+        <tr data-stage-row><th scope="row">Офферы</th><td>12</td><td>33,3 %</td><td>5,0 %</td><td>24</td></tr>
+        <tr data-stage-row><th scope="row">Выходы</th><td>8</td><td>66,7 %</td><td>3,3 %</td><td>4</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h2 id="ru-comparison-table">Сравнение сегментов</h2>
+    <div class="table-scroll" tabindex="0" role="region" aria-labelledby="ru-comparison-table">
+      <table aria-labelledby="ru-comparison-table">
+        <thead><tr><th scope="col">Источник кандидата</th><th scope="col">Отклики</th><th scope="col">Выходы</th><th scope="col">Итоговая конверсия</th></tr></thead>
+        <tbody>
+        <tr data-segment-row="boards"><th scope="row">Сайты вакансий</th><td>100</td><td>1</td><td>1,0 %</td></tr>
+        <tr data-segment-row="careers"><th scope="row">Карьерный сайт</th><td>90</td><td>3</td><td>3,3 %</td></tr>
+        <tr data-segment-row="referrals"><th scope="row">Рекомендации</th><td>50</td><td>4</td><td>8,0 %</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+  <section class="about">
+    <h2>Как читать отчёт</h2>
+    <p>Единица учёта в демо — кандидат на конкретную вакансию. Выход фиксируется по фактическому первому рабочему дню. При сравнении источников имеет смысл проверять схожесть вакансий и учитывать срок от отклика до выхода. Все числа вымышлены. В шаблонах CSV сохраняются показатели текущего сегмента.</p>
+    <a href="/blog/voronka-podbora-personala/">Читать статью <span aria-hidden="true">↗</span></a>
+  </section>
+</div>
+<div data-page-locale="en" lang="en">
+  <section class="page-intro">
+    <p class="eyebrow"><span></span>Sample data</p>
+    <h1>Recruitment funnel</h1>
+    <p>Compare application sources and find where candidates most often drop out between screening and their first day.</p>
+  </section>
+
+  <div class="toolbar" data-toolbar hidden>
+    <div class="segment-filter">
+      <label for="en-segment">Candidate source</label>
+      <select id="en-segment" data-segment>
+        <option value="all">All segments</option><option value="boards">Job boards</option><option value="careers">Careers site</option><option value="referrals">Referrals</option>
+      </select>
+    </div>
+    <div class="export">
+      <button type="button" data-export aria-describedby="en-csv-help"><span aria-hidden="true">↓</span> Download CSV template</button>
+      <span id="en-csv-help" class="visually-hidden">The CSV includes stages and metrics for the selected segment.</span>
+    </div>
+  </div>
+
+  <dl class="kpis" aria-live="polite">
+    <div><dt>Applications</dt><dd data-kpi="start">240</dd></div>
+    <div><dt>Starts</dt><dd data-kpi="end">8</dd></div>
+    <div class="conversion"><dt>Overall conversion</dt><dd data-kpi="conversion">3.3%</dd><dd class="kpi-note">Final stage ÷ first stage</dd></div>
+  </dl>
+
+  <div class="chart-grid">
+    <section class="panel chart" aria-labelledby="en-chart">
+      <h2 id="en-chart">Funnel stages</h2>
+      <p class="panel-description">Bar length represents the share of stage one. Select a stage to inspect its transition.</p>
+      <ol class="stages">
+        <li>
+          <button type="button" class="stage-button" data-stage="0" aria-pressed="false" disabled>
+            <span class="stage-name">Applications</span><span class="chart-value"><b data-stage-count>240</b> <span data-stage-rate>100.0%</span></span>
+            <span class="track" aria-hidden="true"><span class="bar" style="--value: 100.0000%"></span></span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="stage-button" data-stage="1" aria-pressed="true" disabled>
+            <span class="stage-name">Screened</span><span class="chart-value"><b data-stage-count>72</b> <span data-stage-rate>30.0%</span></span>
+            <span class="track" aria-hidden="true"><span class="bar" style="--value: 30.0000%"></span></span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="stage-button" data-stage="2" aria-pressed="false" disabled>
+            <span class="stage-name">Interviewed</span><span class="chart-value"><b data-stage-count>36</b> <span data-stage-rate>15.0%</span></span>
+            <span class="track" aria-hidden="true"><span class="bar" style="--value: 15.0000%"></span></span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="stage-button" data-stage="3" aria-pressed="false" disabled>
+            <span class="stage-name">Offers</span><span class="chart-value"><b data-stage-count>12</b> <span data-stage-rate>5.0%</span></span>
+            <span class="track" aria-hidden="true"><span class="bar" style="--value: 5.0000%"></span></span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="stage-button" data-stage="4" aria-pressed="false" disabled>
+            <span class="stage-name">Starts</span><span class="chart-value"><b data-stage-count>8</b> <span data-stage-rate>3.3%</span></span>
+            <span class="track" aria-hidden="true"><span class="bar" style="--value: 3.3333%"></span></span>
+          </button>
+        </li>
+      </ol>
+    </section>
+    <section class="diagnostic panel" aria-labelledby="en-diagnostic">
+      <h2 id="en-diagnostic">Selected stage</h2>
+      <div aria-live="polite">
+        <p class="transition" data-transition>Applications → Screened</p>
+        <dl class="transition-metrics">
+          <div><dt>From previous</dt><dd data-transition-rate>30.0%</dd></div>
+          <div><dt>Drop-off</dt><dd data-transition-lost>168 · 70.0%</dd></div>
+        </dl>
+        <h3>What to check</h3>
+        <p data-action-note>Check application response times and which requirements screen out the most candidates.</p>
+        <p class="bottleneck">Largest drop-off · %<br><strong data-bottleneck>Applications → Screened · 70.0%</strong></p>
+      </div>
+    </section>
+  </div>
+
+  <section class="panel tables">
+    <h2 id="en-stage-table">Stage conversion table</h2>
+    <div class="table-scroll" tabindex="0" role="region" aria-labelledby="en-stage-table">
+      <table aria-labelledby="en-stage-table">
+        <thead><tr><th scope="col">Stage</th><th scope="col">Count</th><th scope="col">From previous</th><th scope="col">From first</th><th scope="col">Drop-off</th></tr></thead>
+        <tbody>
+        <tr data-stage-row><th scope="row">Applications</th><td>240</td><td>—</td><td>100.0%</td><td>—</td></tr>
+        <tr data-stage-row><th scope="row">Screened</th><td>72</td><td>30.0%</td><td>30.0%</td><td>168</td></tr>
+        <tr data-stage-row><th scope="row">Interviewed</th><td>36</td><td>50.0%</td><td>15.0%</td><td>36</td></tr>
+        <tr data-stage-row><th scope="row">Offers</th><td>12</td><td>33.3%</td><td>5.0%</td><td>24</td></tr>
+        <tr data-stage-row><th scope="row">Starts</th><td>8</td><td>66.7%</td><td>3.3%</td><td>4</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h2 id="en-comparison-table">Segment comparison</h2>
+    <div class="table-scroll" tabindex="0" role="region" aria-labelledby="en-comparison-table">
+      <table aria-labelledby="en-comparison-table">
+        <thead><tr><th scope="col">Candidate source</th><th scope="col">Applications</th><th scope="col">Starts</th><th scope="col">Overall conversion</th></tr></thead>
+        <tbody>
+        <tr data-segment-row="boards"><th scope="row">Job boards</th><td>100</td><td>1</td><td>1.0%</td></tr>
+        <tr data-segment-row="careers"><th scope="row">Careers site</th><td>90</td><td>3</td><td>3.3%</td></tr>
+        <tr data-segment-row="referrals"><th scope="row">Referrals</th><td>50</td><td>4</td><td>8.0%</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+  <section class="about">
+    <h2>How to read the report</h2>
+    <p>The demo counts a candidate for a specific vacancy. A start means the candidate actually worked their first day. When comparing sources, use similar vacancies and allow for the time between application and start. All figures are synthetic. CSV templates contain the metrics for the active segment.</p>
+    <a href="/blog/voronka-podbora-personala/?lang=en">Read the guide <span aria-hidden="true">↗</span></a>
+  </section>
+</div>
+</main>
+<footer>
+<div class="container site-footer" data-page-locale="ru" lang="ru">
+  <a href="/blog/">Статьи по аналитике</a>
+  <a href="/sales-analytics/">Аналитика продаж</a>
+  <a href="/management-reporting/">Управленческая отчётность</a>
+</div>
+<div class="container site-footer" data-page-locale="en" lang="en">
+  <a href="/blog/?lang=en">Analytics articles</a>
+  <a href="/sales-analytics/?lang=en">Sales analytics services</a>
+  <a href="/management-reporting/?lang=en">Management reporting</a>
+</div>
+</footer>
+<script type="application/json" id="funnel-data">{"title":{"ru":"Воронка подбора персонала","en":"Recruitment funnel"},"dimension":{"ru":"Источник кандидата","en":"Candidate source"},"stages":[{"name":{"ru":"Отклики","en":"Applications"},"action":{"ru":"Проверьте дубли по кандидату и вакансии и наличие источника отклика в карточке.","en":"Check for duplicate candidate–vacancy pairs and missing application source fields."}},{"name":{"ru":"Скрининг","en":"Screened"},"action":{"ru":"Проверьте скорость обработки откликов и требования, которые отсекают больше всего кандидатов.","en":"Check application response times and which requirements screen out the most candidates."}},{"name":{"ru":"Собеседования","en":"Interviewed"},"action":{"ru":"Посмотрите, сколько собеседований сорвалось из-за расписания и сколько отменили сами кандидаты.","en":"Compare interviews missed because of scheduling with those candidates cancelled."}},{"name":{"ru":"Офферы","en":"Offers"},"action":{"ru":"Сопоставьте критерии интервьюеров и время между собеседованием и оффером.","en":"Compare interviewer criteria and the time between interviews and offers."}},{"name":{"ru":"Выходы","en":"Starts"},"action":{"ru":"Разберите отказы от офферов, задержки согласования и срывы после принятия предложения.","en":"Review declined offers, approval delays and withdrawals after acceptance."}}],"segments":[{"key":"boards","name":{"ru":"Сайты вакансий","en":"Job boards"},"counts":[100,20,9,2,1],"amounts":[]},{"key":"careers","name":{"ru":"Карьерный сайт","en":"Careers site"},"counts":[90,28,13,4,3],"amounts":[]},{"key":"referrals","name":{"ru":"Рекомендации","en":"Referrals"},"counts":[50,24,14,6,4],"amounts":[]}],"metrics":[],"slug":"hiring","labels":{"catalog":{"ru":"Все дашборды","en":"All dashboards"},"demo":{"ru":"Демонстрационные данные","en":"Sample data"},"all":{"ru":"Все сегменты","en":"All segments"},"article":{"ru":"Читать статью","en":"Read the guide"},"articles":{"ru":"Статьи по аналитике","en":"Analytics articles"},"service":{"ru":"Аналитика продаж","en":"Sales analytics services"},"reporting":{"ru":"Управленческая отчётность","en":"Management reporting"},"export":{"ru":"Скачать шаблон CSV","en":"Download CSV template"},"export_help":{"ru":"В CSV войдут этапы и показатели выбранного сегмента.","en":"The CSV includes stages and metrics for the selected segment."},"conversion":{"ru":"Итоговая конверсия","en":"Overall conversion"},"conversion_help":{"ru":"Последний этап ÷ первый","en":"Final stage ÷ first stage"},"flow":{"ru":"Этапы воронки","en":"Funnel stages"},"hint":{"ru":"Длина полосы показывает долю от первого этапа. Выберите этап, чтобы посмотреть переход.","en":"Bar length represents the share of stage one. Select a stage to inspect its transition."},"dropoff":{"ru":"Максимальная потеря · %","en":"Largest drop-off · %"},"selected":{"ru":"Выбранный этап","en":"Selected stage"},"action":{"ru":"Что проверить","en":"What to check"},"stage":{"ru":"Этап","en":"Stage"},"count":{"ru":"Количество","en":"Count"},"step":{"ru":"От предыдущего","en":"From previous"},"overall":{"ru":"От первого","en":"From first"},"lost":{"ru":"Потеря","en":"Drop-off"},"table":{"ru":"Таблица переходов","en":"Stage conversion table"},"compare":{"ru":"Сравнение сегментов","en":"Segment comparison"},"roas":{"ru":"ROAS","en":"ROAS"},"about":{"ru":"Как читать отчёт","en":"How to read the report"},"dash_link":{"ru":"Все воронки","en":"All funnels"},"skip":{"ru":"К содержанию","en":"Skip to content"},"data_note":{"ru":"Все числа вымышлены. В шаблонах CSV сохраняются показатели текущего сегмента.","en":"All figures are synthetic. CSV templates contain the metrics for the active segment."}},"roas":false}</script>
+<script src="/dashboards/funnels/funnel.js" defer></script>
+</body>
+</html>

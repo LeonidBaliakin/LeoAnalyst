@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f7fb">
+  <title>Воронка продаж | AnalyticsBuild</title>
+  <meta name="description" content="Интерактивная воронка продаж от лида до оплаты. Сравните конверсию CRM по источникам и скачайте шаблон отчёта.">
+  <link rel="canonical" href="https://analyticsbuild.com/dashboards/funnels/sales/">
+  <link rel="alternate" hreflang="ru" href="https://analyticsbuild.com/dashboards/funnels/sales/">
+  <link rel="alternate" hreflang="en" href="https://analyticsbuild.com/dashboards/funnels/sales/?lang=en">
+  <link rel="alternate" hreflang="x-default" href="https://analyticsbuild.com/dashboards/funnels/sales/?lang=en">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AnalyticsBuild">
+  <meta property="og:title" content="Воронка продаж | AnalyticsBuild">
+  <meta property="og:description" content="Интерактивная воронка продаж от лида до оплаты. Сравните конверсию CRM по источникам и скачайте шаблон отчёта.">
+  <meta property="og:url" content="https://analyticsbuild.com/dashboards/funnels/sales/">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:image" content="https://analyticsbuild.com/og-image.png">
+  <script type="application/json" id="seo-i18n">{"ru":{"title":"Воронка продаж | AnalyticsBuild","description":"Интерактивная воронка продаж от лида до оплаты. Сравните конверсию CRM по источникам и скачайте шаблон отчёта."},"en":{"title":"Sales funnel | AnalyticsBuild","description":"Explore a CRM sales funnel from lead to payment, compare conversion by lead source and download the report template."}}</script>
+  <script src="/dashboards/_shared/geo-locale.js?v=4"></script>
+  <link rel="stylesheet" href="/dashboards/funnels/funnel.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner" data-page-locale="ru" lang="ru">
+    <a class="skip" href="#main">К содержанию</a>
+    <a href="/" class="brand"><span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span>AnalyticsBuild</a>
+    <nav aria-label="Все дашборды"><a href="/dashboards/">Все дашборды</a><a href="/dashboards/funnels/">Все воронки</a></nav>
+  </div>
+  <div class="container header-inner" data-page-locale="en" lang="en">
+    <a class="skip" href="#main">Skip to content</a>
+    <a href="/?lang=en" class="brand"><span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span>AnalyticsBuild</a>
+    <nav aria-label="All dashboards"><a href="/dashboards/?lang=en">All dashboards</a><a href="/dashboards/funnels/?lang=en">All funnels</a></nav>
+  </div>
+</header>
+<main class="container" id="main" tabindex="-1">
+<div data-page-locale="ru" lang="ru">
+  <section class="page-intro">
+    <p class="eyebrow"><span></span>Демонстрационные данные</p>
+    <h1>Воронка продаж</h1>
+    <p>Сравните источники лидов и проверьте потери до встречи, после КП и при переходе от договора к оплате.</p>
+  </section>
+
+  <div class="toolbar" data-toolbar hidden>
+    <div class="segment-filter">
+      <label for="ru-segment">Источник лида</label>
+      <select id="ru-segment" data-segment>
+        <option value="all">Все сегменты</option><option value="inbound">Входящие заявки</option><option value="outbound">Исходящие обращения</option><option value="referral">Рекомендации</option>
+      </select>
+    </div>
+    <div class="export">
+      <button type="button" data-export aria-describedby="ru-csv-help"><span aria-hidden="true">↓</span> Скачать шаблон CSV</button>
+      <span id="ru-csv-help" class="visually-hidden">В CSV войдут этапы и показатели выбранного сегмента.</span>
+    </div>
+  </div>
+
+  <dl class="kpis" aria-live="polite">
+    <div><dt>Лиды</dt><dd data-kpi="start">240</dd></div>
+    <div><dt>Оплаты</dt><dd data-kpi="end">30</dd></div>
+    <div class="conversion"><dt>Итоговая конверсия</dt><dd data-kpi="conversion">12,5 %</dd><dd class="kpi-note">Последний этап ÷ первый</dd></div>
+  </dl>
+
+  <div class="chart-grid">
+    <section class="panel chart" aria-labelledby="ru-chart">
+      <h2 id="ru-chart">Этапы воронки</h2>
+      <p class="panel-description">Длина полосы показывает долю от первого этапа. Выберите этап, чтобы посмотреть переход.</p>
+      <ol class="stages">
+        <li>
+          <button type="button" class="stage-button" data-stage="0" aria-pressed="false" disabled>
+            <span class="stage-name">Лиды</span><span class="chart-value"><b data-stage-count>240</b> <span data-stage-rate>100,0 %</span></span>
+            <span class="track" aria-hidden="true"><span class="bar" style="--value: 100.0000%"></span></span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="stage-button" data-stage="1" aria-pressed="false" disabled>
+            <span class="stage-name">Встречи</span><span class="chart-value"><b data-stage-count>144</b> <span data-stage-rate>60,0 %</span></span>
+            <span class="track" aria-hidden="true"><span class="bar" style="--value: 60.0000%"></span></span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="stage-button" data-stage="2" aria-pressed="false" disabled>
+            <span class="stage-name">КП</span><span class="chart-value"><b data-stage-count>78</b> <span data-stage-rate>32,5 %</span></span>
+            <span class="track" aria-hidden="true"><span class="bar" style="--value: 32.5000%"></span></span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="stage-button" data-stage="3" aria-pressed="true" disabled>
+            <span class="stage-name">Выиграно</span><span class="chart-value"><b data-stage-count>36</b> <span data-stage-rate>15,0 %</span></span>
+            <span class="track" aria-hidden="true"><span class="bar" style="--value: 15.0000%"></span></span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="stage-button" data-stage="4" aria-pressed="false" disabled>
+            <span class="stage-name">Оплаты</span><span class="chart-value"><b data-stage-count>30</b> <span data-stage-rate>12,5 %</span></span>
+            <span class="track" aria-hidden="true"><span class="bar" style="--value: 12.5000%"></span></span>
+          </button>
+        </li>
+      </ol>
+    </section>
+    <section class="diagnostic panel" aria-labelledby="ru-diagnostic">
+      <h2 id="ru-diagnostic">Выбранный этап</h2>
+      <div aria-live="polite">
+        <p class="transition" data-transition>КП → Выиграно</p>
+        <dl class="transition-metrics">
+          <div><dt>От предыдущего</dt><dd data-transition-rate>46,2 %</dd></div>
+          <div><dt>Потеря</dt><dd data-transition-lost>42 · 53,8 %</dd></div>
+        </dl>
+        <h3>Что проверить</h3>
+        <p data-action-note>Сопоставьте причины отказа и сроки ответа покупателей после отправки КП.</p>
+        <p class="bottleneck">Максимальная потеря · %<br><strong data-bottleneck>КП → Выиграно · 53,8 %</strong></p>
+      </div>
+    </section>
+  </div>
+
+  <section class="panel tables">
+    <h2 id="ru-stage-table">Таблица переходов</h2>
+    <div class="table-scroll" tabindex="0" role="region" aria-labelledby="ru-stage-table">
+      <table aria-labelledby="ru-stage-table">
+        <thead><tr><th scope="col">Этап</th><th scope="col">Количество</th><th scope="col">От предыдущего</th><th scope="col">От первого</th><th scope="col">Потеря</th></tr></thead>
+        <tbody>
+        <tr data-stage-row><th scope="row">Лиды</th><td>240</td><td>—</td><td>100,0 %</td><td>—</td></tr>
+        <tr data-stage-row><th scope="row">Встречи</th><td>144</td><td>60,0 %</td><td>60,0 %</td><td>96</td></tr>
+        <tr data-stage-row><th scope="row">КП</th><td>78</td><td>54,2 %</td><td>32,5 %</td><td>66</td></tr>
+        <tr data-stage-row><th scope="row">Выиграно</th><td>36</td><td>46,2 %</td><td>15,0 %</td><td>42</td></tr>
+        <tr data-stage-row><th scope="row">Оплаты</th><td>30</td><td>83,3 %</td><td>12,5 %</td><td>6</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h2 id="ru-comparison-table">Сравнение сегментов</h2>
+    <div class="table-scroll" tabindex="0" role="region" aria-labelledby="ru-comparison-table">
+      <table aria-labelledby="ru-comparison-table">
+        <thead><tr><th scope="col">Источник лида</th><th scope="col">Лиды</th><th scope="col">Оплаты</th><th scope="col">Итоговая конверсия</th><th scope="col">Получено оплат</th></tr></thead>
+        <tbody>
+        <tr data-segment-row="inbound"><th scope="row">Входящие заявки</th><td>100</td><td>15</td><td>15,0 %</td><td>1 350 000 ₽</td></tr>
+        <tr data-segment-row="outbound"><th scope="row">Исходящие обращения</th><td>82</td><td>9</td><td>11,0 %</td><td>810 000 ₽</td></tr>
+        <tr data-segment-row="referral"><th scope="row">Рекомендации</th><td>58</td><td>6</td><td>10,3 %</td><td>630 000 ₽</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+  <section class="about">
+    <h2>Как читать отчёт</h2>
+    <p>В одной когорте считаются уникальные сделки CRM, которые дошли до каждого этапа. Дата первого поступления определяет когорту. Статус «Выиграно» фиксирует согласованную сделку, а «Оплаты» подтверждаются поступлениями по этой же сделке. Все числа вымышлены. В шаблонах CSV сохраняются показатели текущего сегмента.</p>
+    <a href="/blog/analiz-voronki-prodazh/">Читать статью <span aria-hidden="true">↗</span></a>
+  </section>
+</div>
+<div data-page-locale="en" lang="en">
+  <section class="page-intro">
+    <p class="eyebrow"><span></span>Sample data</p>
+    <h1>Sales funnel</h1>
+    <p>Compare lead sources and see where deals drop out, from the first meeting and proposal to the signed contract and payment.</p>
+  </section>
+
+  <div class="toolbar" data-toolbar hidden>
+    <div class="segment-filter">
+      <label for="en-segment">Lead source</label>
+      <select id="en-segment" data-segment>
+        <option value="all">All segments</option><option value="inbound">Inbound</option><option value="outbound">Outbound</option><option value="referral">Referrals</option>
+      </select>
+    </div>
+    <div class="export">
+      <button type="button" data-export aria-describedby="en-csv-help"><span aria-hidden="true">↓</span> Download CSV template</button>
+      <span id="en-csv-help" class="visually-hidden">The CSV includes stages and metrics for the selected segment.</span>
+    </div>
+  </div>
+
+  <dl class="kpis" aria-live="polite">
+    <div><dt>Leads</dt><dd data-kpi="start">240</dd></div>
+    <div><dt>Paid deals</dt><dd data-kpi="end">30</dd></div>
+    <div class="conversion"><dt>Overall conversion</dt><dd data-kpi="conversion">12.5%</dd><dd class="kpi-note">Final stage ÷ first stage</dd></div>
+  </dl>
+
+  <div class="chart-grid">
+    <section class="panel chart" aria-labelledby="en-chart">
+      <h2 id="en-chart">Funnel stages</h2>
+      <p class="panel-description">Bar length represents the share of stage one. Select a stage to inspect its transition.</p>
+      <ol class="stages">
+        <li>
+          <button type="button" class="stage-button" data-stage="0" aria-pressed="false" disabled>
+            <span class="stage-name">Leads</span><span class="chart-value"><b data-stage-count>240</b> <span data-stage-rate>100.0%</span></span>
+            <span class="track" aria-hidden="true"><span class="bar" style="--value: 100.0000%"></span></span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="stage-button" data-stage="1" aria-pressed="false" disabled>
+            <span class="stage-name">Meetings</span><span class="chart-value"><b data-stage-count>144</b> <span data-stage-rate>60.0%</span></span>
+            <span class="track" aria-hidden="true"><span class="bar" style="--value: 60.0000%"></span></span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="stage-button" data-stage="2" aria-pressed="false" disabled>
+            <span class="stage-name">Proposals</span><span class="chart-value"><b data-stage-count>78</b> <span data-stage-rate>32.5%</span></span>
+            <span class="track" aria-hidden="true"><span class="bar" style="--value: 32.5000%"></span></span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="stage-button" data-stage="3" aria-pressed="true" disabled>
+            <span class="stage-name">Won deals</span><span class="chart-value"><b data-stage-count>36</b> <span data-stage-rate>15.0%</span></span>
+            <span class="track" aria-hidden="true"><span class="bar" style="--value: 15.0000%"></span></span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="stage-button" data-stage="4" aria-pressed="false" disabled>
+            <span class="stage-name">Paid deals</span><span class="chart-value"><b data-stage-count>30</b> <span data-stage-rate>12.5%</span></span>
+            <span class="track" aria-hidden="true"><span class="bar" style="--value: 12.5000%"></span></span>
+          </button>
+        </li>
+      </ol>
+    </section>
+    <section class="diagnostic panel" aria-labelledby="en-diagnostic">
+      <h2 id="en-diagnostic">Selected stage</h2>
+      <div aria-live="polite">
+        <p class="transition" data-transition>Proposals → Won deals</p>
+        <dl class="transition-metrics">
+          <div><dt>From previous</dt><dd data-transition-rate>46.2%</dd></div>
+          <div><dt>Drop-off</dt><dd data-transition-lost>42 · 53.8%</dd></div>
+        </dl>
+        <h3>What to check</h3>
+        <p data-action-note>Compare lost-deal reasons and buyer response times after proposals were sent.</p>
+        <p class="bottleneck">Largest drop-off · %<br><strong data-bottleneck>Proposals → Won deals · 53.8%</strong></p>
+      </div>
+    </section>
+  </div>
+
+  <section class="panel tables">
+    <h2 id="en-stage-table">Stage conversion table</h2>
+    <div class="table-scroll" tabindex="0" role="region" aria-labelledby="en-stage-table">
+      <table aria-labelledby="en-stage-table">
+        <thead><tr><th scope="col">Stage</th><th scope="col">Count</th><th scope="col">From previous</th><th scope="col">From first</th><th scope="col">Drop-off</th></tr></thead>
+        <tbody>
+        <tr data-stage-row><th scope="row">Leads</th><td>240</td><td>—</td><td>100.0%</td><td>—</td></tr>
+        <tr data-stage-row><th scope="row">Meetings</th><td>144</td><td>60.0%</td><td>60.0%</td><td>96</td></tr>
+        <tr data-stage-row><th scope="row">Proposals</th><td>78</td><td>54.2%</td><td>32.5%</td><td>66</td></tr>
+        <tr data-stage-row><th scope="row">Won deals</th><td>36</td><td>46.2%</td><td>15.0%</td><td>42</td></tr>
+        <tr data-stage-row><th scope="row">Paid deals</th><td>30</td><td>83.3%</td><td>12.5%</td><td>6</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h2 id="en-comparison-table">Segment comparison</h2>
+    <div class="table-scroll" tabindex="0" role="region" aria-labelledby="en-comparison-table">
+      <table aria-labelledby="en-comparison-table">
+        <thead><tr><th scope="col">Lead source</th><th scope="col">Leads</th><th scope="col">Paid deals</th><th scope="col">Overall conversion</th><th scope="col">Payment revenue</th></tr></thead>
+        <tbody>
+        <tr data-segment-row="inbound"><th scope="row">Inbound</th><td>100</td><td>15</td><td>15.0%</td><td>$13,500</td></tr>
+        <tr data-segment-row="outbound"><th scope="row">Outbound</th><td>82</td><td>9</td><td>11.0%</td><td>$8,100</td></tr>
+        <tr data-segment-row="referral"><th scope="row">Referrals</th><td>58</td><td>6</td><td>10.3%</td><td>$6,300</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+  <section class="about">
+    <h2>How to read the report</h2>
+    <p>The cohort contains unique CRM deals grouped by the date they entered the funnel. Won deals have an agreed contract. A deal counts as paid when a payment is recorded against it. All figures are synthetic. CSV templates contain the metrics for the active segment.</p>
+    <a href="/blog/analiz-voronki-prodazh/?lang=en">Read the guide <span aria-hidden="true">↗</span></a>
+  </section>
+</div>
+</main>
+<footer>
+<div class="container site-footer" data-page-locale="ru" lang="ru">
+  <a href="/blog/">Статьи по аналитике</a>
+  <a href="/sales-analytics/">Аналитика продаж</a>
+  <a href="/management-reporting/">Управленческая отчётность</a>
+</div>
+<div class="container site-footer" data-page-locale="en" lang="en">
+  <a href="/blog/?lang=en">Analytics articles</a>
+  <a href="/sales-analytics/?lang=en">Sales analytics services</a>
+  <a href="/management-reporting/?lang=en">Management reporting</a>
+</div>
+</footer>
+<script type="application/json" id="funnel-data">{"title":{"ru":"Воронка продаж","en":"Sales funnel"},"dimension":{"ru":"Источник лида","en":"Lead source"},"stages":[{"name":{"ru":"Лиды","en":"Leads"},"action":{"ru":"Сверьте идентификаторы CRM и исключите повторные заявки.","en":"Check CRM identifiers and remove duplicate enquiries."}},{"name":{"ru":"Встречи","en":"Meetings"},"action":{"ru":"Проверьте время первого ответа и долю лидов, до которых менеджер дозвонился.","en":"Check first-response time and the share of leads the sales team reached."}},{"name":{"ru":"КП","en":"Proposals"},"action":{"ru":"Посмотрите, по каким встречам не отправили КП, и проверьте время подготовки.","en":"Review meetings without a follow-up proposal and check preparation time."}},{"name":{"ru":"Выиграно","en":"Won deals"},"action":{"ru":"Сопоставьте причины отказа и сроки ответа покупателей после отправки КП.","en":"Compare lost-deal reasons and buyer response times after proposals were sent."}},{"name":{"ru":"Оплаты","en":"Paid deals"},"action":{"ru":"Сверьте выставленные счета с выпиской и проверьте просрочку по выигранным сделкам.","en":"Reconcile issued invoices with bank records and follow up on overdue won deals."}}],"segments":[{"key":"inbound","name":{"ru":"Входящие заявки","en":"Inbound"},"counts":[100,67,38,18,15],"amounts":[[1350000,13500]]},{"key":"outbound","name":{"ru":"Исходящие обращения","en":"Outbound"},"counts":[82,47,24,11,9],"amounts":[[810000,8100]]},{"key":"referral","name":{"ru":"Рекомендации","en":"Referrals"},"counts":[58,30,16,7,6],"amounts":[[630000,6300]]}],"metrics":[{"ru":"Получено оплат","en":"Payment revenue"}],"slug":"sales","labels":{"catalog":{"ru":"Все дашборды","en":"All dashboards"},"demo":{"ru":"Демонстрационные данные","en":"Sample data"},"all":{"ru":"Все сегменты","en":"All segments"},"article":{"ru":"Читать статью","en":"Read the guide"},"articles":{"ru":"Статьи по аналитике","en":"Analytics articles"},"service":{"ru":"Аналитика продаж","en":"Sales analytics services"},"reporting":{"ru":"Управленческая отчётность","en":"Management reporting"},"export":{"ru":"Скачать шаблон CSV","en":"Download CSV template"},"export_help":{"ru":"В CSV войдут этапы и показатели выбранного сегмента.","en":"The CSV includes stages and metrics for the selected segment."},"conversion":{"ru":"Итоговая конверсия","en":"Overall conversion"},"conversion_help":{"ru":"Последний этап ÷ первый","en":"Final stage ÷ first stage"},"flow":{"ru":"Этапы воронки","en":"Funnel stages"},"hint":{"ru":"Длина полосы показывает долю от первого этапа. Выберите этап, чтобы посмотреть переход.","en":"Bar length represents the share of stage one. Select a stage to inspect its transition."},"dropoff":{"ru":"Максимальная потеря · %","en":"Largest drop-off · %"},"selected":{"ru":"Выбранный этап","en":"Selected stage"},"action":{"ru":"Что проверить","en":"What to check"},"stage":{"ru":"Этап","en":"Stage"},"count":{"ru":"Количество","en":"Count"},"step":{"ru":"От предыдущего","en":"From previous"},"overall":{"ru":"От первого","en":"From first"},"lost":{"ru":"Потеря","en":"Drop-off"},"table":{"ru":"Таблица переходов","en":"Stage conversion table"},"compare":{"ru":"Сравнение сегментов","en":"Segment comparison"},"roas":{"ru":"ROAS","en":"ROAS"},"about":{"ru":"Как читать отчёт","en":"How to read the report"},"dash_link":{"ru":"Все воронки","en":"All funnels"},"skip":{"ru":"К содержанию","en":"Skip to content"},"data_note":{"ru":"Все числа вымышлены. В шаблонах CSV сохраняются показатели текущего сегмента.","en":"All figures are synthetic. CSV templates contain the metrics for the active segment."}},"roas":false}</script>
+<script src="/dashboards/funnels/funnel.js" defer></script>
+</body>
+</html>
