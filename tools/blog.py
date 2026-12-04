@@ -146,7 +146,7 @@ def build_post(p):
   </article>{more}
  </div></section>{cta()}'''
     ld = [{"@context": "https://schema.org", "@type": "BlogPosting", "headline": p['title'], "description": p['desc'], "datePublished": p['date'],
-           "dateModified": p['date'], "inLanguage": "ru", "mainEntityOfPage": url, "image": f"{ORIGIN}/og-image.png",
+           "dateModified": p.get('modified', p['date']), "inLanguage": "ru", "mainEntityOfPage": url, "image": f"{ORIGIN}/og-image.png",
            "author": {"@type": "Person", "@id": f"{ORIGIN}/about/#person", "name": "Леонид Балякин", "url": f"{ORIGIN}/about/"}, "publisher": {"@type": "Organization", "name": BRAND, "url": f"{ORIGIN}/"}},
           {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
               {"@type": "ListItem", "position": 1, "name": BRAND, "item": f"{ORIGIN}/"},
