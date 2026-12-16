@@ -24,9 +24,10 @@ def segment(key, ru, en, counts, *amounts):
 PAGES = {
     "sales": {
         "title": pair("Воронка продаж", "Sales funnel"),
+        "seo_en_title": "Sales Funnel Dashboard from Lead to Payment",
         "description": pair(
             "Интерактивная воронка продаж от лида до оплаты. Сравните конверсию CRM по источникам и скачайте шаблон отчёта.",
-            "Explore a CRM sales funnel from lead to payment, compare conversion by lead source and download the report template.",
+            "Compare CRM conversion by lead source, see where deals are lost before payment and download a free sales funnel report template.",
         ),
         "intro": pair(
             "Сравните источники лидов и проверьте потери до встречи, после КП и при переходе от договора к оплате.",
@@ -423,6 +424,8 @@ def document(slug, page):
         lang: {"title": page["title"][lang] + " | AnalyticsBuild", "description": page["description"][lang]}
         for lang in ("ru", "en")
     }
+    if "seo_en_title" in page:
+        seo["en"]["title"] = page["seo_en_title"] + " | AnalyticsBuild"
     body = "\n".join(
         f'<div data-page-locale="{lang}" lang="{lang}">\n{hub(lang) if is_hub else dashboard(page, lang)}\n</div>'
         for lang in ("ru", "en")

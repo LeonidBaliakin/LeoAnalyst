@@ -11,7 +11,11 @@
   }
   if (en) {
     for (const link of document.querySelectorAll('.dashboard-about-content a')) {
-      link.href += '?lang=en';
+      const target = new URL(link.href);
+      if (!target.pathname.endsWith('/en.html')) {
+        target.searchParams.set('lang', 'en');
+        link.href = target.href;
+      }
     }
   }
   if (window.PAGE_LANG === 'en') {
@@ -21,7 +25,7 @@
     schema.name = metadata.title;
     schema.description = metadata.description;
     schema.inLanguage = 'en';
-    schema.url += '?lang=en';
+    schema.url = document.querySelector('link[rel="canonical"]').href;
     const crumbs = schema.breadcrumb.itemListElement;
     crumbs[1].name = 'Dashboard examples';
     crumbs[2].name = '3D construction dashboard';

@@ -3,13 +3,14 @@
    There is no manual switch. Runs before each dashboard's app.js.
 
    Search engines are different: every page has two addresses,
-   /page/ (Russian) and /page/?lang=en (English). Crawlers get the language
+   /page/ (Russian) and /page/en.html (English). Crawlers get the language
    of the address they asked for, so Yandex and Google index each version
    with matching text, title and description. */
 (function(){
   var KEY='geoLocale';
   var ORIGIN='https://analyticsbuild.com';
-  var PAGE_LANG=/[?&]lang=en(&|$)/.test(location.search)?'en':'ru';
+  var englishPage=location.pathname.endsWith('/en.html');
+  var PAGE_LANG=englishPage||/[?&]lang=en(&|$)/.test(location.search)?'en':'ru';
   var IS_BOT=/bot|crawl|spider|slurp|yandex|bingpreview|lighthouse|pagespeed|google-inspectiontool|googleother|facebookexternalhit|telegrambot|vkshare/i.test(navigator.userAgent||'');
   window.PAGE_LANG=PAGE_LANG;window.IS_BOT=IS_BOT;
 
@@ -29,12 +30,12 @@
 
   /* ---- search tags: canonical, title, description, og:locale ---- */
   var path=location.pathname;
-  var canonical=ORIGIN+path+(PAGE_LANG==='en'?'?lang=en':'');
+  var canonical=ORIGIN+path+(PAGE_LANG==='en'&&!englishPage?'?lang=en':'');
   function setLink(rel,href){var l=document.querySelector('link[rel="'+rel+'"]:not([hreflang])');if(!l){l=document.createElement('link');l.rel=rel;document.head.appendChild(l)}l.href=href}
   function setMeta(attr,name,val){var m=document.querySelector('meta['+attr+'="'+name+'"]');if(!m){m=document.createElement('meta');m.setAttribute(attr,name);document.head.appendChild(m)}m.setAttribute('content',val)}
-  setLink('canonical',canonical);
   function seoText(){
     var lang=document.documentElement.lang==='en'?'en':'ru';
+    setLink('canonical',canonical);
     setMeta('property','og:url',canonical);
     setMeta('property','og:locale',lang==='en'?'en_US':'ru_RU');
     var box=document.getElementById('seo-i18n');if(!box)return;
@@ -48,7 +49,7 @@
   window.applySeoText=seoText;
 
   var used;
-  if(IS_BOT){used=PAGE_LANG}else{used=get()||browser()}
+  if(IS_BOT||englishPage){used=PAGE_LANG}else{used=get()||browser()}
   apply(used);
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',seoText);else seoText();
 
@@ -69,7 +70,7 @@
  if(old.t&&Date.now()-old.t>2592e6)old={};var r='';try{if(document.referrer){var h=new URL(document.referrer).host;if(h&&h!==location.host)r=h}}catch(e){}
  if(u.length)old={src:u.join(' / ').slice(0,200),ref:r||old.ref||'',land:location.pathname,t:Date.now()};else if(r&&!old.src&&!old.ref)old={ref:r,land:location.pathname,t:Date.now()};
  if(old.t)localStorage.setItem(K,JSON.stringify(old))}catch(e){}})();}
-  if(IS_BOT)return;
+  if(IS_BOT||englishPage)return;
   // confirm by IP; if the country says otherwise, store it and reload once
   function done(country){
     if(!/^[A-Z]{2}$/.test(country||''))return;

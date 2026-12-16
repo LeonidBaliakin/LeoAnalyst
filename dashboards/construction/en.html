@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/><script>window.FORCE_LOCALE='en';</script>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="index,follow,max-image-preview:large" name="robots"/>
+<meta content="Explore a live 3D construction site. Open the facade, yard and office to see schedule, budget, crews, deliveries and cash flow on sample data." name="description"/>
+<title>Horizont Construction Site Dashboard — Live 3D Demo</title>
+<link href="https://analyticsbuild.com/dashboards/construction/en.html" rel="canonical"/>
+<link href="https://analyticsbuild.com/dashboards/construction/" hreflang="ru" rel="alternate"/>
+<link href="https://analyticsbuild.com/dashboards/construction/en.html" hreflang="en" rel="alternate"/>
+<link href="https://analyticsbuild.com/dashboards/construction/en.html" hreflang="x-default" rel="alternate"/>
+<meta content="website" property="og:type"/>
+<meta content="AnalyticsBuild" property="og:site_name"/>
+<meta content="en_US" property="og:locale"/>
+<meta content="Horizont Construction Site Dashboard — Live 3D Demo" property="og:title"/>
+<meta content="Explore a live 3D construction site. Open the facade, yard and office to see schedule, budget, crews, deliveries and cash flow on sample data." property="og:description"/>
+<meta content="https://analyticsbuild.com/dashboards/construction/en.html" property="og:url"/>
+<meta content="https://analyticsbuild.com/3d-dashboards/media/construction.webp" property="og:image"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<script id="seo-i18n" type="application/json">
+    {
+      "ru": {"title":"3D-дашборд стройки ТЦ «Горизонт» — демо","description":"Интерактивный 3D-дашборд стройки ТЦ «Горизонт». Проверьте график и смету, поставки, людей на смене, загрузку техники и движение денег. Демо-данные."},
+      "en": {"title":"Horizont Construction Site Dashboard — Live 3D Demo","description":"Explore a live 3D construction site. Open the facade, yard and office to see schedule, budget, crews, deliveries and cash flow on sample data."}
+    }
+  </script>
+<script src="../_shared/geo-locale.js?v=5"></script>
+<script id="dashboard-schema" type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Horizont Construction Site Dashboard — Live 3D Demo", "description": "Explore a live 3D construction site. Open the facade, yard and office to see schedule, budget, crews, deliveries and cash flow on sample data.", "url": "https://analyticsbuild.com/dashboards/construction/en.html", "inLanguage": "en", "image": "https://analyticsbuild.com/3d-dashboards/media/construction.webp", "isPartOf": {"@type": "WebSite", "name": "AnalyticsBuild", "url": "https://analyticsbuild.com/"}, "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "AnalyticsBuild", "item": "https://analyticsbuild.com/"}, {"@type": "ListItem", "position": 2, "name": "Dashboard examples", "item": "https://analyticsbuild.com/dashboards/"}, {"@type": "ListItem", "position": 3, "name": "3D construction dashboard", "item": "https://analyticsbuild.com/dashboards/construction/"}]}}</script>
+<link href="../logistics/style.css" rel="stylesheet"/>
+<link href="style.css?v=3" rel="stylesheet"/>
+<script defer="" src="../logistics/three.min.js"></script>
+<script defer="" src="../logistics/orbit.js"></script>
+<script defer="" src="scene.js?v=1"></script>
+<script defer="" src="content.js?v=1"></script>
+<script defer="" src="app.js?v=3"></script>
+</head>
+<body>
+<main>
+<div aria-hidden="true" id="world"></div>
+<div aria-label="Site areas" data-copy-aria="labels" id="site-labels"></div>
+<header class="top">
+<div class="brand"><i aria-hidden="true" data-copy="brand">H</i><div><b data-copy="brandName">Horizont</b><small data-copy="brandNote">shopping centre · demo</small></div></div>
+<div aria-label="Project KPIs" class="sum" data-copy-aria="kpis">
+<button class="chip" data-section="schedule"><small data-copy="progress">Progress</small><b>54%</b><em data-copy="progressPlan">61% plan</em></button>
+<button class="chip" data-section="schedule"><small data-copy="schedule">Schedule</small><b class="delayed" data-copy="delay">+9 days</b></button>
+<button class="chip" data-section="office"><small data-copy="cost">Cost outlook</small><b data-copy="forecast">$5.41M</b><em data-copy="budgetEstimate">est. $5.22M</em></button>
+<button class="chip" data-section="gate"><small data-copy="shift">On shift</small><b data-copy="shiftCount">42 of 48</b></button>
+</div>
+<div aria-label="Scene controls" class="scene-controls" data-copy-aria="controls">
+<button aria-label="Пауза движения" class="ibtn" id="motion" title="Пауза движения" type="button">
+<svg aria-hidden="true" class="pause-icon" viewbox="0 0 20 20"><path d="M6 4h3v12H6zm5 0h3v12h-3z" fill="currentColor"></path></svg>
+<svg aria-hidden="true" class="play-icon" viewbox="0 0 20 20"><path d="M7 4v12l9-6z" fill="currentColor"></path></svg>
+</button>
+<button aria-label="Reset camera" class="ibtn" data-copy-aria="reset" id="reset-camera" title="Вернуть ракурс" type="button">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 20 20"><path d="M3 9a7 7 0 1 1 .85 4.5M3 4v5h5"></path></svg>
+</button>
+</div>
+</header>
+<details class="dashboard-about">
+<summary data-copy="about">About the dashboard</summary>
+<div class="dashboard-about-content">
+<h1 data-copy="title">Horizont shopping centre: 3D construction dashboard</h1>
+<p data-copy="aboutIntro">An interactive example for a construction project manager. The sample data connects schedule delays, material availability and the forecast cost at completion.</p>
+<p data-copy="aboutUse" id="scene-hint">Rotate the site and choose an area. The facade opens the schedule and stage costs, the yard shows stock and deliveries, and the office opens income, expenses and cash flow. Choose Report for the tabular view.</p>
+<p data-copy="aboutFacade">Start with the east facade. Actual progress is 54% against a plan of 61%. The schedule shows a nine-day delay in closing the building envelope. The yard shows why: 80 panels are reserved and 40 are delayed.</p>
+<p data-copy="aboutOffice">At the office, compare the approved $5.22M estimate with the $5.41M cost outlook. The cash flow report shows receipts, payments and the projected balance in 14 days. Demo USD figures use a fixed rate of ₽92 per $1.</p>
+<p data-copy="aboutCrew">Crews shows staffing versus plan. The gate shows who is on site after arrivals and departures. Choose the crane or truck for tasks, working time and idle time. You can pause the equipment motion.</p>
+<a data-copy="service" href="/construction-analytics/en.html">Construction company dashboard</a>
+<a data-copy="gallery" href="/3d-dashboards/en.html">More 3D dashboards</a>
+</div>
+</details>
+<nav aria-label="Dashboard sections" class="dock" data-copy-aria="sections">
+<button aria-current="true" class="on" data-copy="site" data-view="site" type="button">Site</button>
+<button data-copy="programme" data-section="schedule" type="button">Schedule</button>
+<button data-copy="finance" data-section="office" type="button">Finance</button>
+<button data-copy="crew" data-section="crew" type="button">Crews</button>
+<button data-copy="gate" data-section="gate" type="button">Gate</button>
+<button data-copy="stock" data-section="stock" type="button">Stock</button>
+<button data-copy="equipment" data-section="equipment" type="button">Equipment</button>
+</nav>
+<div aria-label="View mode" class="view-switch" data-copy-aria="modes" role="group">
+<button aria-pressed="true" data-view="site" type="button">3D</button>
+<button aria-pressed="false" data-copy="report" data-view="report" type="button">Report</button>
+</div>
+<section aria-label="Construction report" class="report-view" data-copy-aria="reportTitle" hidden="" id="report-view">
+<div class="report-heading"><h2 data-copy="reportTitle">Construction report</h2><p data-copy="reportSubtitle">Horizont shopping centre · sample data</p></div>
+<div id="report-content"></div>
+</section>
+<dialog aria-labelledby="detail-title" id="detail">
+<div class="detail-head">
+<div><small id="detail-area"></small><h2 id="detail-title" tabindex="-1"></h2></div>
+<button aria-label="Close report" class="ibtn" data-copy-aria="closeReport" id="close-detail" type="button">×</button>
+</div>
+<div id="detail-content"></div>
+</dialog>
+<noscript><p>Для интерактивного дашборда требуется JavaScript.</p></noscript>
+</main>
+</body>
+</html>
