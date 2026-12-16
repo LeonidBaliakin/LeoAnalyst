@@ -59,7 +59,7 @@
   document.head.appendChild(st);
 
   /* ---- Yandex Metrica, only after cookie consent (same rule as Google Analytics) ---- */
-  var YM_ID=113847848; /* Yandex Metrica counter */
+  var YM_ID=115137312; /* Yandex Metrica counter */
   window.YM_ID=YM_ID;
   try{if(YM_ID&&!IS_BOT&&window.self===window.top&&localStorage.getItem('cookieConsent')==='accepted'){
     (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();k=e.createElement(t),a=e.getElementsByTagName(t)[0];k.async=1;k.src=r;a.parentNode.insertBefore(k,a)})(window,document,'script','https://mc.yandex.ru/metrika/tag.js','ym');
