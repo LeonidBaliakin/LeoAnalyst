@@ -134,10 +134,10 @@ MORE = {
   'en': {
    'get_h': 'What the financial analysis shows',
    'get': [
-    ('Why there is no profit', 'Revenue broken down into cost of goods, variable and fixed costs - you see which products, clients or lines eat the profit.'),
+    ('Profit and loss (P&L)', 'Compare revenue, cost of sales and operating expenses by month. Check sales and costs by business line to see where profit changed.'),
     ('Profitability by line', 'Margin and profitability by product, service, branch and manager.'),
-    ('Cash, not just profit', 'Cash flow: where money came from, where it went and what the balance will be next month.'),
-    ('Budget and forecast', 'Budget vs actual and a year-end forecast, so cash gaps are visible in advance.'),
+    ('Cash flow', 'Track cash received and paid to see your balance. Use forecast receipts and payments to see when cash could run short.'),
+    ('Budget vs actual', 'Compare actual spending with the approved budget by category. See the remaining allowance before deciding whether to commit more spend.'),
    ],
    'price_h': 'How much it costs',
    'price': [

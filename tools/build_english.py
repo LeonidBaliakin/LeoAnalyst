@@ -34,6 +34,7 @@ TRANSLATED = (
     ("data-i18n", "text"),
     ("data-copy", "text"),
     ("data-i18n-alt", "alt"),
+    ("data-i18n-href", "href"),
     ("data-i18n-placeholder", "placeholder"),
     ("data-copy-aria", "aria-label"),
 )

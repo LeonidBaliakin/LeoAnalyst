@@ -27,12 +27,12 @@
 <div class="container header-inner" data-page-locale="ru" lang="ru">
 <a class="skip" href="#main">К содержанию</a>
 <a class="brand" href="/en.html"><span aria-hidden="true" class="brand-icon"><i></i><i></i><i></i><i></i></span>AnalyticsBuild</a>
-<nav aria-label="Все дашборды"><a href="/dashboards/">Все дашборды</a><a href="/dashboards/funnels/en.html">Все воронки</a></nav>
+<nav aria-label="Все дашборды"><a href="/dashboards/en.html">Все дашборды</a><a href="/dashboards/funnels/en.html">Все воронки</a></nav>
 </div>
 <div class="container header-inner" data-page-locale="en" lang="en">
 <a class="skip" href="#main">Skip to content</a>
 <a class="brand" href="/en.html"><span aria-hidden="true" class="brand-icon"><i></i><i></i><i></i><i></i></span>AnalyticsBuild</a>
-<nav aria-label="All dashboards"><a href="/dashboards/?lang=en">All dashboards</a><a href="/dashboards/funnels/en.html">All funnels</a></nav>
+<nav aria-label="All dashboards"><a href="/dashboards/en.html">All dashboards</a><a href="/dashboards/funnels/en.html">All funnels</a></nav>
 </div>
 </header>
 <main class="container" id="main" tabindex="-1">
@@ -40,7 +40,7 @@
 <section class="page-intro">
 <p class="eyebrow"><span></span>Демонстрационные данные</p>
 <h1>Воронка продаж</h1>
-<p>Сравните источники лидов и проверьте потери до встречи, после КП и при переходе от договора к оплате.</p>
+<p>Сравните конверсию от лида до оплаты по источникам. Выберите источник и скачайте CSV с количеством сделок, конверсией и потерями на каждом этапе.</p>
 </section>
 <div class="toolbar" data-toolbar="" hidden="">
 <div class="segment-filter">
@@ -139,6 +139,7 @@
 <section class="about">
 <h2>Как читать отчёт</h2>
 <p>В одной когорте считаются уникальные сделки CRM, которые дошли до каждого этапа. Дата первого поступления определяет когорту. Статус «Выиграно» фиксирует согласованную сделку, а «Оплаты» подтверждаются поступлениями по этой же сделке. Все числа вымышлены. В шаблонах CSV сохраняются показатели текущего сегмента.</p>
+<h3>Какие поля CRM нужны для шаблона</h3><ul><li>ID сделки и дата её создания определяют, какие сделки попадут в отчёт.</li><li>Источник лида задаёт фильтр. Даты встречи, КП и выигрыша дают количество сделок на каждом этапе.</li><li>ID заказа или счёта связывает сделку с датой и суммой первой оплаты. CSV содержит сводные показатели, которые можно перенести в Excel или Power BI.</li></ul>
 <a href="/blog/analiz-voronki-prodazh/en.html">Читать статью <span aria-hidden="true">↗</span></a>
 </section>
 </div>
@@ -146,7 +147,7 @@
 <section class="page-intro">
 <p class="eyebrow"><span></span>Sample data</p>
 <h1>Sales funnel</h1>
-<p>Compare lead sources and see where deals drop out, from the first meeting and proposal to the signed contract and payment.</p>
+<p>Compare lead-to-payment conversion by source. Choose a source and download a CSV with deal counts, stage conversion and drop-offs.</p>
 </section>
 <div class="toolbar" data-toolbar="" hidden="">
 <div class="segment-filter">
@@ -245,6 +246,7 @@
 <section class="about">
 <h2>How to read the report</h2>
 <p>The cohort contains unique CRM deals grouped by the date they entered the funnel. Won deals have an agreed contract. A deal counts as paid when a payment is recorded against it. All figures are synthetic. CSV templates contain the metrics for the active segment.</p>
+<h3>Map your CRM fields to the report</h3><ul><li>Use the deal ID and creation date to identify unique deals and define the reporting cohort.</li><li>Use lead source as the filter. Count deals by their meeting, proposal and won dates.</li><li>Join the first payment date and amount to the deal using its order or invoice ID. Open the exported stage totals in Excel or load them into Power BI.</li></ul>
 <a href="/blog/analiz-voronki-prodazh/en.html">Read the guide <span aria-hidden="true">↗</span></a>
 </section>
 </div>

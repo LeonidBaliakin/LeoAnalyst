@@ -30,12 +30,24 @@ PAGES = {
             "Compare CRM conversion by lead source, see where deals are lost before payment and download a free sales funnel report template.",
         ),
         "intro": pair(
-            "Сравните источники лидов и проверьте потери до встречи, после КП и при переходе от договора к оплате.",
-            "Compare lead sources and see where deals drop out, from the first meeting and proposal to the signed contract and payment.",
+            "Сравните конверсию от лида до оплаты по источникам. Выберите источник и скачайте CSV с количеством сделок, конверсией и потерями на каждом этапе.",
+            "Compare lead-to-payment conversion by source. Choose a source and download a CSV with deal counts, stage conversion and drop-offs.",
         ),
         "about": pair(
             "В одной когорте считаются уникальные сделки CRM, которые дошли до каждого этапа. Дата первого поступления определяет когорту. Статус «Выиграно» фиксирует согласованную сделку, а «Оплаты» подтверждаются поступлениями по этой же сделке.",
             "The cohort contains unique CRM deals grouped by the date they entered the funnel. Won deals have an agreed contract. A deal counts as paid when a payment is recorded against it.",
+        ),
+        "source_help": pair(
+            ("Какие поля CRM нужны для шаблона", (
+                "ID сделки и дата её создания определяют, какие сделки попадут в отчёт.",
+                "Источник лида задаёт фильтр. Даты встречи, КП и выигрыша дают количество сделок на каждом этапе.",
+                "ID заказа или счёта связывает сделку с датой и суммой первой оплаты. CSV содержит сводные показатели, которые можно перенести в Excel или Power BI.",
+            )),
+            ("Map your CRM fields to the report", (
+                "Use the deal ID and creation date to identify unique deals and define the reporting cohort.",
+                "Use lead source as the filter. Count deals by their meeting, proposal and won dates.",
+                "Join the first payment date and amount to the deal using its order or invoice ID. Open the exported stage totals in Excel or load them into Power BI.",
+            )),
         ),
         "blog": "analiz-voronki-prodazh",
         "dimension": pair("Источник лида", "Lead source"),
@@ -342,6 +354,11 @@ def dashboard(page, lang):
     stage_buttons = "\n".join(stage_buttons)
     stage_rows = "\n".join(stage_rows)
     comparison_rows = "\n".join(comparison_rows)
+    source_help = ""
+    if "source_help" in page:
+        heading, points = page["source_help"][lang]
+        items = "".join(f"<li>{escape(point)}</li>" for point in points)
+        source_help = f"<h3>{escape(heading)}</h3><ul>{items}</ul>"
     return f"""  <section class="page-intro">
     <p class="eyebrow"><span></span>{label["demo"]}</p>
     <h1>{escape(page["title"][lang])}</h1>
@@ -413,6 +430,7 @@ def dashboard(page, lang):
   <section class="about">
     <h2>{label["about"]}</h2>
     <p>{escape(page["about"][lang])} {label["data_note"]}</p>
+    {source_help}
     <a href="{href("/blog/" + page["blog"] + "/", lang)}">{label["article"]} <span aria-hidden="true">↗</span></a>
   </section>"""
 

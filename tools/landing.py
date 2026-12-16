@@ -168,12 +168,13 @@ def build(p):
     sub(r'<script type="application/ld\+json">.*?</script>', f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>', re.S)
 
     def copy(c, title, lang):
+        download = dict(zip(('lpDownloadHeading', 'lpDownloadText', 'lpDownloadLabel'), p['download'][lang][:3])) if 'download' in p else {}
         return {'pageTitle': title, 'pageDesc': c['desc'], 'heroTag': c['tag'], 'heroTitleA': c['qs'][0], 'heroQs': c['qs'],
                 'heroLead': c['lead'], 'ctaExplore': c['see'], 'lpExHeading': c['ex_h'], 'lpExDesc': c['ex_p'],
                 'lpExName': c['ex_name'], 'lpExDemo': 'Демо-данные' if lang == 'ru' else 'Sample data',
                 'lpTag': c['final_tag'], 'lpHeading': c['final_h'], 'lpDesc': c['final_p'],
                 **({'lpExOpen': c['ex_open'], 'lpExAlt': c['ex_alt']} if poster else {}),
-                **more_keys(p['slug'], lang), **demo_titles[lang]}
+                **more_keys(p['slug'], lang), **demo_titles[lang], **download}
     if 'ex_h' not in ru:
         for c in (ru, en):
             c.setdefault('ex_h', ''); c.setdefault('ex_p', ''); c.setdefault('ex_name', '')
@@ -223,6 +224,18 @@ def build(p):
  </section>''' if ex else ''
     if not ex:
         s = s.replace('<a href="#example" class="light-btn">', '<a href="#more" class="light-btn">', 1)
+    template = ''
+    if 'download' in p:
+        heading, detail, label, ru_file = p['download']['ru']
+        en_file = p['download']['en'][3]
+        template = f'''
+ <section class="lp-more" id="template"><div class="container">
+  <h2 data-i18n="lpDownloadHeading">{e(heading)}</h2>
+  <div class="lp-item"><p data-i18n="lpDownloadText">{e(detail)}</p>
+   <a class="light-btn" id="lpDownload" data-i18n-href="lpDownload" href="{e(ru_file)}" download><span data-i18n="lpDownloadLabel">{e(label)}</span>{ARROW}</a>
+  </div>
+ </div></section>
+ <script>if(window.PAGE_LANG==='en')document.getElementById('lpDownload').href={json.dumps(en_file)};</script>'''
     resources = ''
     if examples:
         links = ''.join(f'<li><a href="/dashboards/{slug}/" data-svc data-i18n="lpResourceDemo{i}">{e(DASH[slug]["ru"]["h1"])}</a></li>'
@@ -239,7 +252,7 @@ def build(p):
   <h2 data-i18n="lpPostsHeading">Статьи по теме</h2>
   <ul class="lp-resource-links">{links}</ul>
  </div></section>'''
-    block = ex_block + more_html(p['slug']) + resources + f'''
+    block = ex_block + template + more_html(p['slug']) + resources + f'''
  <section class="lp-contact" id="contact">
   <div class="container"><div class="lp-card">
    <div><small data-i18n="lpTag">{ru["final_tag"]}</small><h2 data-i18n="lpHeading">{ru["final_h"]}</h2><p data-i18n="lpDesc">{ru["final_p"]}</p></div>

@@ -5,6 +5,7 @@ FUNNEL_SALES_POSTS = [
         'slug': 'analiz-voronki-prodazh',
         'date': '2026-12-04',
         'date_ru': '4 декабря 2026',
+        'modified': '2026-12-16',
         'read': '4 минуты',
         'tag': 'Аналитика продаж',
         'title': 'Анализ воронки продаж: как найти этап, на котором теряются клиенты',
@@ -30,6 +31,7 @@ FUNNEL_SALES_POSTS = [
  <li>Из выигранной сделки в оплату — 30 из 36, или 83,3%. От первого этапа до оплаты — 30 из 240, или 12,5%.</li>
 </ul>
 <p>Самая низкая конверсия в примере у предложений, а самый большой разрыв в штуках возникает перед встречей, где до следующего этапа не дошли 96 сделок. Чтобы выбрать участок для работы, посмотрите также на сумму сделок и на то, какая часть ещё открыта. Разница между этапами показывает, сколько сделок не продвинулось за выбранный срок. Из них только сделки с зафиксированным отказом можно считать проигранными.</p>
+<p>Чтобы повторить расчёт по источнику, выберите в демо «Входящие заявки». Из 38 сделок с КП выиграны 18. Конверсия из предложения в выигрыш равна 18 ÷ 38 × 100% = <strong>47,4%</strong>. До оплаты дошли 15 из 18 выигранных сделок, или <strong>83,3%</strong>. Кнопка «Скачать шаблон CSV» выгрузит числа по выбранному источнику.</p>
 
 <h2>Откройте список сделок за проблемным переходом</h2>
 <p>По 42 предложениям без выигрыша проверьте статус, дату отправки, последнюю активность, следующий шаг и причину закрытия. Если менеджер указал, что клиент выбрал другого поставщика, уточните, какие условия обсуждались. Если предложение ещё согласуют, сравните его возраст с типичным сроком согласования похожих сделок.</p>
@@ -65,6 +67,7 @@ FUNNEL_SALES_POSTS = [
  <li>30 of 36 won deals made a first payment, or 83.3%. Overall lead-to-payment conversion is 30 out of 240, or 12.5%.</li>
 </ul>
 <p>Quotes have the lowest conversion rate in this example. The biggest gap in raw numbers comes before the meeting, where 96 opportunities failed to advance within the window. To choose where to focus, look at the value of the opportunities and how many are still open. The gap between stages measures how many opportunities failed to progress in time. Count a deal as lost when the CRM records a loss.</p>
+<p>To repeat the calculation for one source, select Inbound in the demo. The team won 18 of the 38 deals that received a quote, a quote-to-win conversion of <strong>47.4%</strong>. Of those 18 wins, 15 made a first payment, or <strong>83.3%</strong>. Download the CSV template to save the stage totals for that source.</p>
 
 <h2>Open the deals behind the drop-off</h2>
 <p>For the 42 quotes that did not turn into wins, review status, quote date, last activity, next step, and loss reason. If the CRM says the customer chose another supplier, find out which terms were discussed. If a quote is still under review, compare its age with the usual decision time for similar deals.</p>

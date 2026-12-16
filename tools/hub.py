@@ -1,4 +1,4 @@
-"""Builds /dashboards/ - catalogue of example dashboards (Russian).
+"""Builds the dashboard catalogue and the 3D demo gallery.
 Uses the blog page shell (tools/blog.py) and texts from tools/dash_seo.py.
 
     python3 tools/hub.py
@@ -7,13 +7,30 @@ import html, os, sys
 from pathlib import Path
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from blog import base, cta, ORIGIN, BRAND, ARROW, ROOT  # noqa: E402
+from blog import base, localized_blog, ORIGIN, BRAND, ARROW, ROOT  # noqa: E402
 from dash_seo import DASH  # noqa: E402
 
-ORDER = ['finance', 'retail', 'beauty-salon', 'beauty-3d', 'dental', 'dental-3d', 'logistics', 'forwarding', 'sea-containers', 'construction', 'product-analytics', 'staff-crm']
-TAGS = {'finance': 'Финансы', 'retail': 'Опт и розница', 'beauty-salon': 'Салоны красоты', 'beauty-3d': 'Салоны красоты · 3D', 'dental': 'Стоматология', 'dental-3d': 'Стоматология · 3D',
-        'logistics': 'Логистика · 3D', 'forwarding': 'Экспедирование', 'sea-containers': 'Морские перевозки · 3D',
-        'construction': 'Стройка · 3D', 'product-analytics': 'Продуктовая аналитика', 'staff-crm': 'Команда и задачи'}
+GROUPS = [
+    ('sales', 'Продажи и воронки', 'Sales and funnels', ('sales-funnel', 'retail', 'product-analytics')),
+    ('finance', 'Прибыль и деньги', 'Profit and cash flow', ('finance',)),
+    ('construction', 'Сроки и смета стройки', 'Construction schedule and budget', ('construction',)),
+    ('logistics', 'Рейсы и грузы', 'Trips and shipments', ('logistics', 'forwarding', 'sea-containers')),
+    ('appointments', 'Запись и загрузка', 'Bookings and utilisation', ('beauty-salon', 'beauty-3d', 'dental', 'dental-3d')),
+    ('team', 'Команда и задачи', 'Teams and tasks', ('staff-crm',)),
+]
+CATALOGUE_DEMOS = {
+    **DASH,
+    'construction': {
+        **DASH['construction'],
+        'en': {'h1': '3D construction site dashboard', 'card': 'Check work schedules, budget, cash flow, crews and deliveries on an interactive site.'},
+    },
+    'sales-funnel': {
+        'path': '/dashboards/funnels/sales/',
+        'service': DASH['retail']['service'],
+        'ru': {'h1': 'Воронка продаж', 'card': 'Найдите, на каком этапе сделки останавливаются. Сравните источники лидов и выгрузите CSV.'},
+        'en': {'h1': 'Sales funnel dashboard', 'card': 'See where deals stall, compare lead sources and export a CSV report.'},
+    },
+}
 
 DEMOS_3D = {
     'beauty-3d': ('3D-дашборд салона красоты', 'Выберите зону салона, чтобы посмотреть загрузку мастеров, выручку и расход материалов.'),
@@ -36,48 +53,85 @@ CSS = '''<style>
 .hub-text p{margin:0 0 14px}.hub-text ul{margin:0 0 16px;padding-left:22px}.hub-text li{margin:0 0 8px}
 .hub-text a{color:#1d63d8}
 .post-card .go{margin-top:auto;font-size:13.5px;font-weight:650;color:#1d63d8}
+.catalog-nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 32px;padding:0;list-style:none}
+.catalog-nav a{display:block;padding:8px 13px;border:1px solid #dbe3f0;border-radius:999px;background:#fff;color:#1b54ab;text-decoration:none;font-size:14px}
+.catalog-nav a:hover{background:#eef4ff}
+.catalog-group{scroll-margin-top:110px;margin-bottom:34px}
+.catalog-group h2{font-size:clamp(22px,3vw,30px);margin:0 0 12px;letter-spacing:-.025em}
+.catalog-group h3{font-size:20px;line-height:1.25;margin:0;letter-spacing:-.02em}
+.catalog-group .service-link{font-size:14px;color:#1b54ab}
+.catalog-extras{display:flex;flex-wrap:wrap;gap:10px 22px;margin:0 0 36px}
 </style>'''
 
 
 def build_catalogue():
     url = f'{ORIGIN}/dashboards/'
-    cards = '\n'.join(
-        f'   <a class="post-card" href="/dashboards/{s}/"><span class="post-tag">{TAGS[s]}</span><b>{DASH[s]["ru"]["h1"]}</b>'
-        f'<span class="d">{DASH[s]["ru"]["card"]}</span><span class="go">Открыть пример →</span></a>' for s in ORDER)
-    content = f'''{CSS}
+    def layout(lang):
+        en = lang == 'en'
+        suffix = '?lang=en' if en else ''
+        title = 'Business dashboard examples' if en else 'Примеры дашбордов для бизнеса'
+        desc = ('Explore interactive dashboard examples for sales, profit, construction, logistics, bookings and team workload.'
+                if en else 'Интерактивные примеры дашбордов для продаж, финансов, стройки, логистики, записи клиентов и управления командой.')
+        intro = ('Choose a task and open an interactive demo with sample data.'
+                 if en else 'Выберите задачу и откройте интерактивный пример на вымышленных данных.')
+        home, choose, open_demo = ('Home', 'Choose a task', 'Open demo') if en else ('Главная', 'Выбрать по задаче', 'Открыть демо')
+        service_intro = ('We connect accounting, CRM and spreadsheet data, validate the figures and train your team.'
+                         if en else 'Подключаем 1С, CRM и таблицы, сверяем цифры и обучаем команду. Дашборд под ключ — от 65 000 ₽, срок от 2 до 8 недель.')
+        service_title = 'Get a dashboard for your business' if en else 'Дашборд под ваш бизнес'
+        extra_links = [
+            ('/3d-dashboards/', '3D-дашборды', '3D dashboards'),
+            ('/dashboards/funnels/', 'Все примеры воронок', 'All funnel examples'),
+        ]
+        e = html.escape
+        nav, sections, parts = [], [], []
+        for key, ru_label, en_label, slugs in GROUPS:
+            label = en_label if en else ru_label
+            nav.append(f'<li><a href="#{key}">{e(label)}</a></li>')
+            cards = []
+            for slug in slugs:
+                demo = CATALOGUE_DEMOS[slug]
+                path = demo.get('path', f'/dashboards/{slug}/') + suffix
+                name, details = demo[lang]['h1'], demo[lang]['card']
+                service, service_ru, service_en = demo['service']
+                cards.append(f'''<article class="post-card">
+ <h3>{e(name)}</h3><span class="d">{e(details)}</span>
+ <a class="go" href="{path}" aria-label="{e(f'{open_demo} · {name}')}">{open_demo} →</a>
+ <a class="service-link" href="{service}{suffix}">{e(service_en if en else service_ru)}</a>
+</article>''')
+                parts.append({'@type': 'WebPage', 'name': name, 'url': ORIGIN + path})
+            sections.append(f'<section class="catalog-group" id="{key}"><h2>{e(label)}</h2><div class="post-grid">{"".join(cards)}</div></section>')
+        extras = []
+        for path, rus, eng in extra_links:
+            name = eng if en else rus
+            extras.append(f'<a href="{path}{suffix}">{name} →</a>')
+            parts.append({'@type': 'WebPage', 'name': name, 'url': ORIGIN + path + suffix})
+        service_links = (
+            f'<a href="/1c-power-bi/{suffix}">Power BI and 1C</a>' if en
+            else '<a href="/1c-power-bi/">Дашборды из 1С и Power BI</a>'
+        )
+        content = f'''{CSS}
  <section class="blog"><div class="container">
-  <div class="blog-head"><p class="blog-crumbs"><a href="/">Главная</a> / Примеры дашбордов</p><h1>Примеры дашбордов для бизнеса</h1>
-  <p>{len(ORDER)} интерактивных дашбордов для разных отраслей: финансы, торговля, салоны красоты, стоматология, логистика, стройка, продуктовая аналитика и команда. В примерах можно открывать отчёты, проверять показатели и менять параметры. Данные вымышленные.</p>
-  <p style="margin-top:16px"><a href="/3d-dashboards/">Смотреть примеры 3D-дашбордов →</a></p>
-  <p style="margin-top:12px"><a href="/dashboards/funnels/">Воронки продаж, сайта, подбора и маркетплейсов →</a></p></div>
-  <div class="post-grid">
-{cards}
+  <div class="blog-head"><p class="blog-crumbs"><a href="/{suffix}">{home}</a> / {title}</p>
+   <h1>{title}</h1><p>{intro}</p>
   </div>
-  <div class="hub-text">
-   <h2>Что такое дашборд и зачем он бизнесу</h2>
-   <p>Дашборд - это один экран, на котором собраны главные цифры бизнеса: выручка, прибыль, продажи, клиенты, остатки, загрузка сотрудников. Данные подтягиваются сами из 1С, CRM, кассы, банка и таблиц, поэтому не нужно каждую неделю собирать отчёт вручную.</p>
-   <p>Хороший дашборд отвечает на конкретные вопросы руководителя: где теряются деньги, какой отдел не выполняет план, какие клиенты перестали покупать. Поэтому каждый пример выше построен вокруг вопросов отрасли, а не вокруг красивых графиков.</p>
-   <h2>Как мы делаем дашборд под ваш бизнес</h2>
-   <ul>
-    <li>Созваниваемся на 15 минут и выясняем, какие решения вы принимаете и каких цифр не хватает.</li>
-    <li>За 48 часов собираем прототип на ваших выгрузках или на одном из примеров.</li>
-    <li>Подключаем источники данных и сверяем цифры с бухгалтерией.</li>
-    <li>Запускаем, учим команду, первый месяц дорабатываем бесплатно.</li>
-   </ul>
-   <h2>Сколько стоит разработка дашборда</h2>
-   <p>Создание дашборда под ключ - от 65 000 ₽, срок от 2 до 8 недель. Цена зависит от числа источников данных и разделов. Точную стоимость называем после первого созвона. Подробнее по направлениям: <a href="/management-reporting/">управленческая отчётность</a>, <a href="/financial-dashboard/">финансовый анализ</a>, <a href="/1c-power-bi/">дашборды из 1С и Power BI</a>, <a href="/sales-analytics/">аналитика продаж</a>, <a href="/logistics-analytics/">аналитика для логистики</a>, <a href="/dashboard-salona-krasoty/">дашборд для салона красоты</a>, <a href="/dashboard-stomatologii/">дашборд для стоматологии</a> и <a href="/construction-analytics/">дашборд для строительной компании</a>.</p>
-  </div>
- </div></section>{cta()}'''
-    funnel_hub = {"@type": "WebPage", "name": "Примеры дашбордов по воронкам", "url": f"{ORIGIN}/dashboards/funnels/"}
-    ld = [{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Примеры дашбордов для бизнеса", "url": url, "inLanguage": "ru",
-           "hasPart": [{"@type": "WebPage", "name": DASH[s]['ru']['h1'], "url": f"{ORIGIN}/dashboards/{s}/"} for s in ORDER] + [funnel_hub]},
-          {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
-              {"@type": "ListItem", "position": 1, "name": BRAND, "item": f"{ORIGIN}/"},
-              {"@type": "ListItem", "position": 2, "name": "Примеры дашбордов", "item": url}]}]
-    out = base(f'Примеры дашбордов для бизнеса: {len(ORDER)} интерактивных демо',
-               'Интерактивные примеры дашбордов: финансы, торговля, салоны красоты, стоматология, логистика, стройка и продуктовая аналитика.',
-               url, ld, content)
-    open(os.path.join(ROOT, 'dashboards', 'index.html'), 'w', encoding='utf-8').write(out)
+  <nav aria-label="{choose}"><ul class="catalog-nav">{"".join(nav)}</ul></nav>
+  <div class="catalog-extras">{"".join(extras)}</div>
+  {"".join(sections)}
+  <div class="hub-text"><h2>{service_title}</h2><p>{service_intro}</p><p>{service_links}</p></div>
+ </div></section>'''
+        schema = [
+            {'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': title,
+             'url': url + suffix, 'description': desc, 'inLanguage': lang, 'hasPart': parts},
+            {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
+                {'@type': 'ListItem', 'position': 1, 'name': 'AnalyticsBuild' if en else BRAND, 'item': f'{ORIGIN}/{suffix}'},
+                {'@type': 'ListItem', 'position': 2, 'name': title, 'item': url + suffix}]},
+        ]
+        return {'title': title, 'desc': desc}, schema, content
+
+    ru, ru_schema, ru_content = layout('ru')
+    en, en_schema, en_content = layout('en')
+    out = localized_blog(url, ru, en, ru_schema, en_schema, ru_content, en_content)
+    Path(ROOT, 'dashboards', 'index.html').write_text(out, encoding='utf-8')
     print('built /dashboards/')
 
 

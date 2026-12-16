@@ -1,0 +1,7 @@
+Stage,Stage weight (%),Planned progress (%),Actual progress (%),Budget (RUB millions),Costs to date (RUB millions),Forecast cost (RUB millions),Forecast minus budget (RUB millions),Milestone,Planned date,Forecast date,Delay (days)
+Site prep and foundations,10,100,100,60,59,59,-1,,,,
+Structure,35,100,100,155,152,152,-3,,,,
+Facade and roof,25,56,36,110,51,124,14,Close the building envelope,2026-06-12,2026-06-21,9
+Building services,20,10,0,95,0,103,8,,,,
+Fit-out,10,0,0,60,0,60,0,,,,
+Total,100,61,54,480,262,498,18,,,,
