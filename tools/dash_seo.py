@@ -29,12 +29,14 @@ DASH = {
    'p': ['Финансовый дашборд показывает владельцу главное о деньгах компании: сколько заработали, куда ушли расходы, сколько осталось прибыли и денег на счетах. Это пример на вымышленных данных - пощёлкайте периоды и разделы.',
          'Внутри: выручка и расходы по статьям, валовая и чистая прибыль, рентабельность, движение денежных средств, бюджет план-факт и прогноз до конца года. Отклонения от плана подсвечены, по каждой цифре можно провалиться до детали.'],
    'q': 'На какие вопросы отвечает: почему прибыль есть, а денег нет; какие расходы растут быстрее выручки; какое направление убыточно; хватит ли денег на зарплату и налоги через два месяца. Подходит владельцам, финансовым директорам и бухгалтерам, которые устали собирать отчёты в Excel.',
+   'example': ('Как посчитать отклонение от бюджета', 'Допустим, месячный бюджет на доставку — 120 000 ₽, а фактические расходы — 132 000 ₽. В отчёте «Бюджеты» остаток лимита равен 120 000 − 132 000 = −12 000 ₽. Использовано 110% бюджета. В разделе «Операции» проверьте, какие платежи по доставке уже проведены и какие расходы стоит учесть в прогнозе. Для сравнения двух месяцев берите полный месяц или одинаковую дату отсечения.'),
    'li': ['Данные берём из 1С, банковских выписок, касс и таблиц', 'Обновление каждый день без ручных выгрузок', 'Подходит для малого и среднего бизнеса, сетей и холдингов'],
    'end': 'Такой же дашборд соберём на ваших данных: прототип за 48 часов, запуск за 3-5 недель, от 65 000 ₽.',
   },
   'en': {'title': 'Financial Dashboard Example: Profit, Costs, Budget', 'h1': 'Financial dashboard for business',
          'card': 'Revenue, costs, profit, cash flow and budget vs actual on one screen.',
          'p': ['An interactive example with sample data: revenue and costs by category, gross and net profit, cash flow, budget vs actual and a year-end forecast.'],
+         'example': ('How to calculate a budget variance', 'Suppose your delivery budget is $1,200 and actual spending is $1,320. In Budgets, the remaining allowance is $1,200 − $1,320 = −$120. You have used 110% of the budget. Check the posted delivery costs in Transactions and account for pending expenses in the forecast. When comparing months, use complete months or the same cut-off day.'),
          'li': ['Data from accounting, bank, POS and spreadsheets', 'Refreshes daily', 'For small and mid-sized companies'],
          'end': 'We can build the same on your data: prototype in 48 hours, launch in 3-5 weeks.'},
  },
@@ -102,12 +104,14 @@ DASH = {
    'p': ['3D-дашборд для транспортной компании с собственным и наёмным парком. Пример на вымышленных данных: грузовики, рейсы, водители, ремонты и топливо.',
          'Руководитель видит, сколько машин в рейсе, на ремонте и в простое, сколько тонно-километров сделал каждый грузовик, какая маржа у рейсов и клиентов после топлива, зарплаты и платных дорог, и когда выгоднее нанять перевозчика, чем гонять свою машину.'],
    'q': 'На какие вопросы отвечает: какие машины простаивают; какой рейс оказался в минусе; сколько стоит километр с учётом ремонтов; кто из водителей тратит больше топлива. Подходит перевозчикам с парком от 5 машин и экспедиторам со своим транспортом.',
+   'example': ('Как посчитать маржу рейса', 'В учебном примере выручка рейса без НДС — 100 000 ₽, а затраты — 78 000 ₽. Учтены топливо, водитель, платные дороги и доля расходов на машину. Маржа в рублях равна 22 000 ₽, маржинальность рейса — (100 000 − 78 000) ÷ 100 000 × 100% = 22%. Включайте затраты на порожний возврат и используйте одинаковый состав расходов при сравнении маршрутов. В демо сравните собственные и наёмные машины в разделе «Наёмный транспорт».'),
    'li': ['Данные из 1С, TMS, GPS и топливных карт', 'Учёт автопарка, ремонтов и водителей', 'Маржа по рейсам и клиентам'],
    'end': 'Соберём такой дашборд для вашего автопарка - от 65 000 ₽, прототип за 48 часов.',
   },
   'en': {'title': 'Trucking & Fleet Dashboard Example: Trips, Margin', 'h1': 'Trucking company dashboard',
          'card': 'Ton-km, fleet utilization, own vs hired trucks, repairs, drivers and margin.',
          'p': ['A 3D sample-data dashboard for a trucking company: trucks on the road, in repair and idle, ton-km per truck, margin per trip and client after fuel, pay and tolls.'],
+         'example': ('How to calculate trip margin', 'Suppose a trip earns $1,000 excluding sales tax and costs $780, including fuel, driver pay, tolls and an allocated share of vehicle costs. That leaves $220, giving a trip margin of ($1,000 − $780) ÷ $1,000 × 100% = 22%. Include the empty return leg and use the same cost categories across routes. In the demo, open Subcontracted to compare in-house and hired fleets.'),
          'li': ['Data from TMS, GPS and fuel cards', 'Fleet, repairs and drivers', 'Margin by trip and client'],
          'end': 'We can build one for your fleet.'},
  },
@@ -253,11 +257,15 @@ def panel(slug):
         c = d[lang]
         lis = ''.join(f'<li>{e(x)}</li>' for x in c['li'])
         ps = ''.join(f'<p>{e(x)}</p>' for x in c['p'] + ([c['q']] if 'q' in c else []))
+        example = ''
+        if 'example' in c:
+            title, calculation = c['example']
+            example = f'<h2 style="font-size:16px;margin:14px 0 6px">{e(title)}</h2><p>{e(calculation)}</p>'
         if lang == 'ru':
             links = '<a href="/dashboards/">Все примеры дашбордов</a>' + resource_links(lang)
-            return f'<div lang="ru"><h1>{e(c["h1"])}</h1>{ps}<ul>{lis}</ul><p>{e(c["end"])}</p><div class="sa-links">{links}</div></div>'
+            return f'<div lang="ru"><h1>{e(c["h1"])}</h1>{ps}{example}<ul>{lis}</ul><p>{e(c["end"])}</p><div class="sa-links">{links}</div></div>'
         links = '<a href="/?lang=en">Websites &amp; Analytics</a>' + resource_links(lang)
-        return f'<div lang="en"><p><b>{e(c["h1"])}</b></p>{ps}<ul>{lis}</ul><p>{e(c["end"])}</p><div class="sa-links">{links}</div></div>'
+        return f'<div lang="en"><p><b>{e(c["h1"])}</b></p>{ps}{example}<ul>{lis}</ul><p>{e(c["end"])}</p><div class="sa-links">{links}</div></div>'
 
     return ('<!--seo-about-->' + CSS +
             '<details class="seo-about"><summary><span lang="ru">О дашборде</span><span lang="en">About</span></summary>'
